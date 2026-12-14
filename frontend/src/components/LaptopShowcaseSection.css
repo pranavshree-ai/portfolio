@@ -167,7 +167,7 @@
 }
 
 /* ==========================================================================
-   CENTER: 3D ANGLED SILVER/SPACE-GRAY MACBOOK + CONCRETE CORNER PLINTH
+   CENTER: 3/4 SPACE-GRAY MACBOOK PRO 16" STUDIO RENDER
    ========================================================================== */
 .lps-laptop-column {
   position: relative;
@@ -176,46 +176,49 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  perspective: 1600px;
-  -webkit-perspective: 1600px;
+  justify-content: center;
+  padding-bottom: 10vh;
+  perspective: 1700px;
+  -webkit-perspective: 1700px;
 }
 
 .lps-laptop-assembly {
   position: relative;
-  width: min(100%, 670px, 78vh);
+  width: min(100%, 560px, 66vh);
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   will-change: transform;
   z-index: 15;
-  margin-bottom: -10px;
 }
 
 /* MacBook Lid / Display Chassis */
 .lps-lid {
   position: relative;
-  width: 88%;
+  width: 94%;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(145deg, #2b2c30 0%, #141518 100%);
-  border-radius: 18px 18px 5px 5px;
-  padding: 10px 10px 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(155deg, #27282c 0%, #111215 100%);
+  border-radius: 16px 16px 4px 4px;
+  padding: 9px 9px 11px;
+  border: 1.5px solid rgba(185, 188, 195, 0.45);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.35),
-    0 24px 55px rgba(20, 16, 12, 0.35);
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    -18px 18px 42px rgba(15, 13, 11, 0.28);
   overflow: hidden;
+  transform-origin: bottom center;
 }
 
 .lps-notch {
   position: absolute;
-  top: 9px;
+  top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 70px;
-  height: 12px;
-  background: #08090b;
-  border-radius: 0 0 8px 8px;
+  width: 66px;
+  height: 11px;
+  background: #07080a;
+  border-radius: 0 0 7px 7px;
   z-index: 25;
   display: flex;
   align-items: center;
@@ -235,7 +238,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #050507;
   overflow: hidden;
 }
@@ -264,96 +267,204 @@
   will-change: transform;
 }
 
-/* Brushed Aluminum MacBook Unibody Base matching reference silver/space-gray finish */
-.lps-base {
+/* 3D Hinged Space-Gray Unibody Keyboard Deck */
+.lps-deck {
+  position: absolute;
+  top: 100%;
+  left: 3%;
+  width: 94%;
+  aspect-ratio: 16 / 10.6;
+  transform-origin: top center;
+  transform: rotateX(78deg);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.lps-studio-shadow {
+  position: absolute;
+  inset: -6% 4% -4% -28%;
+  transform: translateZ(-14px);
+  border-radius: 22px;
+  background: radial-gradient(
+    ellipse 75% 65% at 38% 52%,
+    rgba(18, 16, 14, 0.44) 0%,
+    rgba(18, 16, 14, 0.22) 48%,
+    transparent 80%
+  );
+  filter: blur(18px);
+}
+
+.lps-deck-hinge {
+  position: absolute;
+  top: -3px;
+  left: 6%;
+  right: 6%;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #101114 0%, #24252a 100%);
+  transform: translateZ(1px);
+}
+
+.lps-deck-surface {
   position: relative;
   width: 100%;
-  height: 18px;
-  background: linear-gradient(180deg, #dcdde1 0%, #a1a1aa 48%, #52525b 100%);
-  border-radius: 3px 3px 16px 16px;
+  height: 100%;
+  border-radius: 4px 4px 16px 16px;
+  background: linear-gradient(145deg, #989a9f 0%, #83858a 52%, #6d6f74 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    0 18px 34px rgba(18, 14, 10, 0.42);
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.22);
+  padding: 5.5% 3.8% 3.6%;
+  display: grid;
+  grid-template-columns: 9.5% 1fr 9.5%;
+  grid-template-rows: 57% 1fr;
+  column-gap: 2.2%;
+  row-gap: 4.5%;
+  box-sizing: border-box;
+}
+
+.lps-deck-speaker {
+  grid-row: 1;
+  border-radius: 4px;
+  background-image: radial-gradient(rgba(18, 19, 22, 0.65) 0.75px, transparent 0.9px);
+  background-size: 4px 4px;
+  opacity: 0.72;
+}
+
+.lps-deck-speaker--left {
+  grid-column: 1;
+}
+
+.lps-deck-speaker--right {
+  grid-column: 3;
+}
+
+.lps-deck-kb-well {
+  grid-column: 2;
+  grid-row: 1;
+  background: #141518;
+  border-radius: 6px;
+  padding: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lps-kb-row {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+}
+
+.lps-key {
+  flex: 1;
+  border-radius: 2.5px;
+  background: linear-gradient(180deg, #212227 0%, #15161a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
+}
+
+.lps-key.is-med {
+  flex: 1.45;
+}
+
+.lps-key.is-wide {
+  flex: 1.85;
+}
+
+.lps-key.is-xwide {
+  flex: 2.3;
+}
+
+.lps-key.is-space {
+  flex: 5.4;
+}
+
+.lps-deck-trackpad {
+  grid-column: 2;
+  grid-row: 2;
+  width: 52%;
+  height: 92%;
+  justify-self: center;
+  align-self: end;
+  border-radius: 7px;
+  background: linear-gradient(155deg, #87898e 0%, #74767b 100%);
+  border: 1px solid rgba(24, 24, 28, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.lps-deck-front-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  transform-origin: bottom center;
+  transform: rotateX(-90deg);
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #9fa1a6 0%, #727479 55%, #4d4f54 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 
-.lps-base-notch {
-  width: 78px;
-  height: 6px;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, #71717a 0%, #3f3f46 100%);
+.lps-deck-thumb-notch {
+  width: 72px;
+  height: 5px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #4b4d52 0%, #2c2d31 100%);
 }
 
-.lps-base-ports {
+.lps-deck-side-left {
   position: absolute;
-  right: 26px;
-  top: 6px;
+  top: 2px;
+  bottom: 4px;
+  left: 0;
+  width: 14px;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+  border-radius: 3px 0 0 10px;
+  background: linear-gradient(90deg, #626469 0%, #86888d 55%, #67696e 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
   display: flex;
-  gap: 5px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 18px;
 }
 
-.lps-base-ports span {
-  width: 9px;
-  height: 3.5px;
+.lps-port-magsafe {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: #141518;
+  box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.2);
+}
+
+.lps-port-usbc {
+  width: 3.5px;
+  height: 9px;
   border-radius: 999px;
-  background: #18181b;
+  background: #111215;
 }
 
-/* Sculpted Architectural Concrete Corner Block matching reference stone plinth */
-.lps-pedestal {
-  position: relative;
-  width: min(76%, 540px);
-  height: 112px;
-  margin-left: 14%;
-  z-index: 6;
-  will-change: transform, opacity;
-  filter: drop-shadow(-18px 20px 32px rgba(20, 15, 10, 0.25));
-}
-
-/* Top lit stone ledge */
-.lps-pedestal-top {
-  position: relative;
-  width: 100%;
-  height: 36px;
-  background: linear-gradient(105deg, #d7d2ca 0%, #c6c0b7 60%, #b5aea4 100%);
-  clip-path: polygon(6% 0%, 88% 0%, 100% 100%, 0% 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.55);
-  overflow: hidden;
-}
-
-/* Front shaded stone face */
-.lps-pedestal-front {
-  position: relative;
-  width: 100%;
-  height: 78px;
-  background: linear-gradient(105deg, #b8b1a7 0%, #a59e94 65%, #7c766d 100%);
-  clip-path: polygon(0% 0%, 100% 0%, 99% 100%, 2% 100%);
-  overflow: hidden;
-}
-
-.lps-pedestal-top::after,
-.lps-pedestal-front::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('/images/noise.png');
-  background-size: 180px 180px;
-  opacity: 0.22;
-  pointer-events: none;
-}
-
-/* Soft laptop contact shadow cast onto top of stone block */
-.lps-pedestal-shadow {
-  position: absolute;
-  top: 6px;
-  left: 14%;
-  width: 68%;
-  height: 22px;
-  background: radial-gradient(ellipse at center, rgba(20, 15, 10, 0.55) 0%, transparent 72%);
-  filter: blur(5px);
-  z-index: 2;
-  pointer-events: none;
+.lps-port-jack {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #0e0f12;
+  margin-top: 2px;
 }
 
 /* Fullscreen Razor-Sharp Project Handoff Layer (Fades in once laptop zooms 100%) */
@@ -777,8 +888,12 @@
     gap: 8px;
   }
 
+  .lps-laptop-column {
+    padding-bottom: 6vh;
+  }
+
   .lps-laptop-assembly {
-    width: 100%;
+    width: 96%;
   }
 
   .lps-lid {
@@ -793,18 +908,13 @@
     height: 8px;
   }
 
-  .lps-pedestal {
-    height: 62px;
-    width: 78%;
-    margin-left: 10%;
+  .lps-deck-kb-well {
+    padding: 2px;
+    gap: 2px;
   }
 
-  .lps-pedestal-top {
-    height: 20px;
-  }
-
-  .lps-pedestal-front {
-    height: 42px;
+  .lps-kb-row {
+    gap: 2px;
   }
 
   .lps-stack-shell {

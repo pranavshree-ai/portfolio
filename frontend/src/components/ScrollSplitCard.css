@@ -7,12 +7,10 @@
 .ssc-section {
   position: relative;
   width: 100%;
-  background: radial-gradient(
-    ellipse 85% 60% at 50% 35%,
-    #e5e3da 0%,
-    #dcdad0 54%,
-    #cecbc1 100%
-  );
+  background: radial-gradient(ellipse 85% 60% at 50% 35%,
+      #e5e3da 0%,
+      #dcdad0 54%,
+      #cecbc1 100%);
   padding-bottom: 0;
   z-index: 22;
 }
@@ -70,6 +68,15 @@
   z-index: 10;
   padding: 0 20px;
   box-sizing: border-box;
+}
+
+.ssc-indicator-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
 }
 
 .ssc-header-tag {
@@ -142,9 +149,12 @@
 }
 
 @keyframes sscBounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(4px);
   }
@@ -215,7 +225,7 @@
   border: 1px solid rgba(255, 255, 255, 0.10);
   will-change: transform, border-radius;
   z-index: 1;
-  box-shadow: 
+  box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.15),
     inset 0 -24px 48px rgba(0, 0, 0, 0.25),
     0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -284,13 +294,16 @@
     height: 380px;
     padding: 0 8px;
   }
+
   .ssc-back-side {
     padding: 22px 16px;
   }
+
   .ssc-card-title {
     font-size: 0.98rem;
     margin-bottom: 6px;
   }
+
   .ssc-card-desc {
     font-size: 0.72rem;
     line-height: 1.38;
@@ -301,12 +314,15 @@
   .ssc-cards-row {
     height: 340px;
   }
+
   .ssc-back-side {
     padding: 16px 12px;
   }
+
   .ssc-card-title {
     font-size: 0.85rem;
   }
+
   .ssc-card-desc {
     display: -webkit-box;
     -webkit-line-clamp: 4;

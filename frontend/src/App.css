@@ -2134,10 +2134,12 @@ body.theme-light .yaros-tech-text-hero {
    7. CREDENTIAL & STATS SECTION (YAROS.ME)
    ============================================================== */
 .yaros-credential-section {
-  padding: 72px 0 160px;
+  padding: 56px 0 180px;
   border-top: none;
   background: #000000;
   position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
   z-index: 23;
 }
 
@@ -2505,9 +2507,9 @@ body.theme-light .yaros-tech-text-hero {
    8. ABOUT SECTION (YAROS.ME)
    ============================================================== */
 .yaros-about-section {
-  padding: 120px 0;
+  padding: 36px 0 40px;
   position: relative;
-  z-index: 23;
+  z-index: 25;
   background: #000000;
 }
 
@@ -2604,14 +2606,56 @@ body.theme-light .yaros-tech-text-hero {
   opacity: 0.9;
 }
 
+/* Stone-Ivory Studio Surface Overrides for About Narrative Box */
+.stone-ivory-flow-band .yaros-about-content-box {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(20, 20, 22, 0.1);
+  box-shadow: 0 22px 52px -24px rgba(20, 18, 14, 0.2);
+}
+
+.stone-ivory-flow-band .yaros-about-photo-wrapper {
+  background: #141416;
+  border-color: rgba(20, 20, 22, 0.12);
+}
+
+.stone-ivory-flow-band .yaros-section-tag {
+  color: #7f6446;
+}
+
+.stone-ivory-flow-band .yaros-about-narrative {
+  color: #141416;
+}
+
+.stone-ivory-flow-band .yaros-about-narrative-sub {
+  color: rgba(20, 20, 22, 0.72);
+}
+
+.stone-ivory-flow-band .cert-pill {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(20, 20, 22, 0.12);
+  color: #141416;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.stone-ivory-flow-band .cert-pill:hover {
+  background: #ffffff;
+  border-color: rgba(20, 20, 22, 0.28);
+}
+
+.stone-ivory-flow-band .cert-pill .text-cyan {
+  color: #0284c7;
+}
+
 /* ==============================================================
    9. TESTIMONIALS SECTION
    ============================================================== */
 .yaros-testimonials-section {
-  padding: 120px 0;
-  border-top: 1px solid var(--border-subtle);
+  padding: 120px 0 180px;
+  border-top: none;
   background: #000000;
   position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
   z-index: 23;
 }
 
@@ -2668,7 +2712,7 @@ body.theme-light .yaros-tech-text-hero {
 .yaros-contact-section {
   padding: 140px 0;
   background: #000000;
-  border-top: 1px solid var(--border-subtle);
+  border-top: none;
   position: relative;
   z-index: 23;
 }
@@ -2901,12 +2945,167 @@ body.theme-light .yaros-tech-text-hero {
   text-align: center;
 }
 
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contact-social-link {
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-social-link--linkedin {
+  color: #38BDF8;
+}
+
+.contact-social-link--github {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-social-link--hf {
+  color: #F59E0B;
+}
+
+/* Stone-Ivory Studio Band Adaptation for Contact Section */
+.contact-flow-band {
+  z-index: 24;
+  padding: 100px 0 220px;
+}
+
+.contact-flow-band .yaros-contact-title {
+  color: #141416;
+}
+
+.contact-flow-band .yaros-contact-sub {
+  color: rgba(20, 20, 22, 0.72);
+}
+
+.contact-flow-band .yaros-form-card,
+.contact-flow-band .yaros-direct-talk-card {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(20, 20, 22, 0.1);
+  box-shadow: 0 22px 52px -24px rgba(20, 18, 14, 0.18);
+}
+
+.contact-flow-band .form-title,
+.contact-flow-band .talk-title,
+.contact-flow-band .call-host {
+  color: #141416;
+}
+
+.contact-flow-band .form-group label,
+.contact-flow-band .talk-desc {
+  color: rgba(20, 20, 22, 0.72);
+}
+
+.contact-flow-band .pill-choice {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(20, 20, 22, 0.12);
+  color: #27272a;
+}
+
+.contact-flow-band .pill-choice:hover {
+  background: #ffffff;
+  border-color: rgba(20, 20, 22, 0.28);
+  color: #141416;
+}
+
+.contact-flow-band .pill-choice.active {
+  background: #141416;
+  border-color: #141416;
+  color: #f6f1ea;
+}
+
+.contact-flow-band .form-input,
+.contact-flow-band .form-textarea {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(20, 20, 22, 0.14);
+  color: #141416;
+}
+
+.contact-flow-band .form-input::placeholder,
+.contact-flow-band .form-textarea::placeholder {
+  color: rgba(20, 20, 22, 0.45);
+}
+
+.contact-flow-band .form-input:focus,
+.contact-flow-band .form-textarea:focus {
+  border-color: #141416;
+  background: #ffffff;
+}
+
+.contact-flow-band .yaros-contact-btn {
+  background: #141416;
+  color: #f6f1ea;
+  border: 1px solid #141416;
+}
+
+.contact-flow-band .yaros-contact-btn:hover {
+  background: #27272a;
+  border-color: #27272a;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(20, 18, 14, 0.22);
+}
+
+.contact-flow-band .form-alert.success {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.3);
+  color: #15803d;
+}
+
+.contact-flow-band .talk-badge,
+.contact-flow-band .talk-badge .text-cyan {
+  color: #0284c7;
+}
+
+.contact-flow-band .talk-call-box {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(20, 20, 22, 0.1);
+}
+
+.contact-flow-band .online-indicator {
+  border-color: #ffffff;
+}
+
+.contact-flow-band .call-sub,
+.contact-flow-band .talk-footer-note {
+  color: rgba(20, 20, 22, 0.62);
+}
+
+.contact-flow-band .contact-social-link--linkedin {
+  color: #0284c7;
+}
+
+.contact-flow-band .contact-social-link--github {
+  color: #141416;
+}
+
+.contact-flow-band .contact-social-link--hf {
+  color: #b45309;
+}
+
+@media (max-width: 768px) {
+  .contact-flow-band {
+    padding: 56px 0 150px;
+  }
+
+  .yaros-testimonials-section {
+    padding: 44px 0 120px !important;
+  }
+}
+
 /* ==============================================================
    11. FAQ ACCORDION SECTION (YAROS.ME)
    ============================================================== */
 .yaros-faq-section {
-  padding: 120px 0;
-  border-top: 1px solid var(--border-subtle);
+  padding: 120px 0 24px;
+  border-top: none;
   background: #000000;
   position: relative;
   z-index: 23;
@@ -2994,10 +3193,56 @@ body.theme-light .yaros-tech-text-hero {
    ============================================================== */
 .yaros-footer {
   padding: 80px 0 130px 0;
-  border-top: 1px solid var(--border-subtle);
+  border-top: none;
   background: #000000;
   position: relative;
   z-index: 23;
+}
+
+.yaros-particle-footer {
+  padding: 0 0 112px 0;
+  z-index: 23;
+  overflow: hidden;
+  background: #000000;
+}
+
+.yaros-particle-morph {
+  height: clamp(300px, 40vh, 370px);
+  min-height: 300px;
+  --pmo-lift: 0;
+  z-index: 2;
+}
+
+.yaros-particle-footer-meta {
+  position: relative;
+  z-index: 3;
+  margin-top: -10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-credits--centered {
+  text-align: center;
+  width: 100%;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .yaros-particle-footer {
+    padding: 0 0 104px 0;
+  }
+
+  .yaros-particle-morph {
+    height: 280px;
+    min-height: 280px;
+    --pmo-lift: 0;
+  }
+
+  .yaros-particle-footer-meta {
+    margin-top: -6px;
+  }
 }
 
 .yaros-footer-inner {
@@ -3224,7 +3469,7 @@ body.theme-light .yaros-tech-text-hero {
   }
 
   .yaros-credential-section {
-    padding: 58px 0 36px !important;
+    padding: 58px 0 120px !important;
   }
 
   .yaros-about-section {

@@ -1,0 +1,122 @@
+/* Flip card. Every value is a CSS variable you can override. */
+.flc {
+  --flc-ratio: 3 / 4;
+  --flc-radius: 22px;
+  --flc-face: #121216;
+  --flc-back: #16161b;
+  --flc-ink: #f4f4f6;
+  --flc-line: rgba(255, 255, 255, 0.09);
+  --flc-shadow: rgba(0, 0, 0, 0.55);
+  --flc-focus: rgba(255, 255, 255, 0.7);
+  --flc-perspective: 1400px;
+  --flc-lift: 1.045; /* how much it grows at the top of the turn */
+  --flc-dur: 900ms;
+  --flc-ease: cubic-bezier(0.25, 1.15, 0.35, 1);
+  position: relative;
+  aspect-ratio: var(--flc-ratio);
+  perspective: var(--flc-perspective);
+  color: var(--flc-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the shadow on the "table" under the card: tight at rest, wide and soft mid-turn */
+.flc-shadow {
+  position: absolute;
+  inset: 6% 8% -2%;
+  border-radius: var(--flc-radius);
+  background: var(--flc-shadow);
+  filter: blur(22px);
+  opacity: 0.55;
+  transform: translateY(14px) scale(0.94);
+  pointer-events: none;
+}
+.flc-shadow.is-a { animation: flc-shadow-a var(--flc-dur) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.flc-shadow.is-b { animation: flc-shadow-b var(--flc-dur) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+@keyframes flc-shadow-a { 45% { opacity: 0.3; transform: translateY(40px) scale(1.04); } }
+@keyframes flc-shadow-b { 45% { opacity: 0.3; transform: translateY(40px) scale(1.04); } }
+
+.flc-lift { position: absolute; inset: 0; transform-style: preserve-3d; }
+.flc-lift.is-a { animation: flc-lift-a var(--flc-dur) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.flc-lift.is-b { animation: flc-lift-b var(--flc-dur) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+@keyframes flc-lift-a { 45% { transform: translateY(-14px) scale(var(--flc-lift)); } }
+@keyframes flc-lift-b { 45% { transform: translateY(-14px) scale(var(--flc-lift)); } }
+
+.flc-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--flc-dur) var(--flc-ease);
+  will-change: transform;
+}
+.flc[data-axis="y"][data-flipped] .flc-inner { transform: rotateY(180deg); }
+.flc[data-axis="x"][data-flipped] .flc-inner { transform: rotateX(180deg); }
+
+.flc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--flc-radius);
+  background: var(--flc-face);
+  border: 1px solid var(--flc-line);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0.1px); /* keeps Safari from drawing both faces */
+}
+.flc-back { background: var(--flc-back); }
+.flc[data-axis="y"] .flc-back { transform: rotateY(180deg) translateZ(0.1px); }
+.flc[data-axis="x"] .flc-back { transform: rotateX(180deg) translateZ(0.1px); }
+
+/* the whole face is the flip button; links and buttons you put on a face sit above it */
+.flc-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.flc-hit:focus-visible { outline: 2px solid var(--flc-focus); outline-offset: -4px; }
+.flc-content { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.flc-content a, .flc-content button, .flc-content [data-flc-interactive] { pointer-events: auto; }
+
+/* a soft band of light that passes over each face as it turns */
+.flc-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 48%, transparent 66%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+}
+.flc-lift.is-a .flc-sheen, .flc-lift.is-b .flc-sheen { animation: flc-sheen var(--flc-dur) ease-out both; }
+.flc-lift.is-b .flc-sheen { animation-name: flc-sheen-b; }
+@keyframes flc-sheen { 0% { opacity: 0; background-position: 120% 0; } 35% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
+@keyframes flc-sheen-b { 0% { opacity: 0; background-position: 120% 0; } 35% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flc-inner { transition: none; }
+  .flc[data-axis] .flc-inner { transform: none; }
+  .flc[data-axis] .flc-back { transform: none; }
+  .flc-face { transition: opacity 0.25s ease; }
+  .flc-back { opacity: 0; }
+  .flc[data-flipped] .flc-back { opacity: 1; }
+  .flc[data-flipped] .flc-front { opacity: 0; }
+  .flc-shadow.is-a, .flc-shadow.is-b, .flc-lift.is-a, .flc-lift.is-b,
+  .flc-lift.is-a .flc-sheen, .flc-lift.is-b .flc-sheen { animation: none; }
+}
+
+/* light theme */
+:where([data-theme="light"]) .flc,
+body.theme-light .flc,
+.flc[data-theme="light"] {
+  --flc-face: #ffffff;
+  --flc-back: #ffffff;
+  --flc-ink: #141417;
+  --flc-line: rgba(20, 20, 23, 0.09);
+  --flc-shadow: rgba(70, 50, 30, 0.22);
+  --flc-focus: rgba(20, 20, 23, 0.6);
+}

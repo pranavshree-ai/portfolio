@@ -330,6 +330,14 @@ export default function LaptopShowcaseSection({
     offset: ['start start', 'end end']
   });
 
+  // Entrance reveal: 0% opacity entering bottom -> 100% visible at viewport middle
+  const { scrollYProgress: entryScrollProgress } = useScroll({
+    target: trackRef,
+    offset: ['start end', 'start 0.5']
+  });
+  const entryOpacity = useTransform(entryScrollProgress, [0.08, 1], [0, 1], { clamp: true });
+  const entryY = useTransform(entryScrollProgress, [0.08, 1], [34, 0], { clamp: true });
+
   // 1. Laptop Showcase Departure + Zoom Completely to Full Screen (0.02 -> 0.16)
   const headerOpacity = useTransform(scrollYProgress, [0.02, 0.10], [1, 0], { clamp: true });
   const headerY = useTransform(scrollYProgress, [0.02, 0.10], [0, -48], { clamp: true });
@@ -340,8 +348,7 @@ export default function LaptopShowcaseSection({
   const domainOpacity = useTransform(scrollYProgress, [0.02, 0.09], [1, 0], { clamp: true });
   const domainX = useTransform(scrollYProgress, [0.02, 0.09], [0, 52], { clamp: true });
 
-  const pedestalOpacity = useTransform(scrollYProgress, [0.02, 0.11], [1, 0], { clamp: true });
-  const pedestalY = useTransform(scrollYProgress, [0.02, 0.11], [0, 68], { clamp: true });
+  const pedestalOpacity = useTransform(scrollYProgress, [0.02, 0.09], [1, 0], { clamp: true });
 
   const glareOpacity = useTransform(scrollYProgress, [0.02, 0.14], [1, 0], { clamp: true });
 
@@ -350,19 +357,19 @@ export default function LaptopShowcaseSection({
   const laptopRotateY = useTransform(
     scrollYProgress,
     [0.02, 0.16],
-    reduceMotion ? [0, 0] : [isMobileView ? -4 : -10, 0],
+    reduceMotion ? [0, 0] : [isMobileView ? 10 : 22, 0],
     { clamp: true }
   );
   const laptopRotateX = useTransform(
     scrollYProgress,
     [0.02, 0.16],
-    reduceMotion ? [0, 0] : [isMobileView ? 3 : 5, 0],
+    reduceMotion ? [0, 0] : [isMobileView ? -10 : -16, 0],
     { clamp: true }
   );
   const laptopRotateZ = useTransform(
     scrollYProgress,
     [0.02, 0.16],
-    reduceMotion ? [0, 0] : [isMobileView ? -0.5 : -1.4, 0],
+    [0, 0],
     { clamp: true }
   );
   const laptopScale = useTransform([scrollYProgress, geomTick], ([p]) => {
@@ -498,11 +505,13 @@ export default function LaptopShowcaseSection({
               className="lps-header"
               style={{ opacity: headerOpacity, y: headerY }}
             >
-              <h2 className="lps-title">
-                BUILD AI PRODUCTS.
-                <br />
-                SOLVE REAL PROBLEMS.
-              </h2>
+              <motion.div style={{ opacity: entryOpacity, y: entryY }}>
+                <h2 className="lps-title">
+                  BUILD AI PRODUCTS.
+                  <br />
+                  SOLVE REAL PROBLEMS.
+                </h2>
+              </motion.div>
             </motion.div>
 
             {/* Center Stage Grid */}
@@ -697,26 +706,68 @@ export default function LaptopShowcaseSection({
                     </div>
                   </div>
 
-                  {/* MacBook Aluminum Unibody Base */}
-                  <div className="lps-base" aria-hidden="true">
-                    <div className="lps-base-notch"></div>
-                    <div className="lps-base-ports">
-                      <span></span>
-                      <span></span>
+                  {/* Full 3D Space-Gray MacBook Pro Keyboard Deck, Side Ports & Trackpad */}
+                  <motion.div
+                    className="lps-deck"
+                    style={{ opacity: pedestalOpacity }}
+                    aria-hidden="true"
+                  >
+                    <div className="lps-studio-shadow" />
+                    <div className="lps-deck-hinge" />
+                    <div className="lps-deck-surface">
+                      <div className="lps-deck-speaker lps-deck-speaker--left" />
+                      <div className="lps-deck-kb-well">
+                        <div className="lps-kb-row lps-kb-fn">
+                          {Array.from({ length: 14 }).map((_, k) => (
+                            <span key={k} className="lps-key" />
+                          ))}
+                        </div>
+                        <div className="lps-kb-row lps-kb-num">
+                          {Array.from({ length: 14 }).map((_, k) => (
+                            <span key={k} className={`lps-key ${k === 13 ? 'is-wide' : ''}`} />
+                          ))}
+                        </div>
+                        <div className="lps-kb-row lps-kb-qwerty">
+                          {Array.from({ length: 14 }).map((_, k) => (
+                            <span key={k} className={`lps-key ${k === 0 ? 'is-med' : ''}`} />
+                          ))}
+                        </div>
+                        <div className="lps-kb-row lps-kb-asdf">
+                          {Array.from({ length: 13 }).map((_, k) => (
+                            <span key={k} className={`lps-key ${k === 0 || k === 12 ? 'is-wide' : ''}`} />
+                          ))}
+                        </div>
+                        <div className="lps-kb-row lps-kb-zxcv">
+                          {Array.from({ length: 12 }).map((_, k) => (
+                            <span key={k} className={`lps-key ${k === 0 || k === 11 ? 'is-xwide' : ''}`} />
+                          ))}
+                        </div>
+                        <div className="lps-kb-row lps-kb-bottom">
+                          <span className="lps-key" />
+                          <span className="lps-key" />
+                          <span className="lps-key" />
+                          <span className="lps-key is-med" />
+                          <span className="lps-key is-space" />
+                          <span className="lps-key is-med" />
+                          <span className="lps-key" />
+                          <span className="lps-key" />
+                          <span className="lps-key" />
+                          <span className="lps-key" />
+                        </div>
+                      </div>
+                      <div className="lps-deck-speaker lps-deck-speaker--right" />
+                      <div className="lps-deck-trackpad" />
                     </div>
-                  </div>
-                </motion.div>
-
-                {/* Sculpted Architectural Concrete Corner Block */}
-                <motion.div
-                  className="lps-pedestal"
-                  style={{ opacity: pedestalOpacity, y: pedestalY }}
-                  aria-hidden="true"
-                >
-                  <div className="lps-pedestal-top">
-                    <div className="lps-pedestal-shadow"></div>
-                  </div>
-                  <div className="lps-pedestal-front"></div>
+                    <div className="lps-deck-front-edge">
+                      <div className="lps-deck-thumb-notch" />
+                    </div>
+                    <div className="lps-deck-side-left">
+                      <span className="lps-port-magsafe" />
+                      <span className="lps-port-usbc" />
+                      <span className="lps-port-usbc" />
+                      <span className="lps-port-jack" />
+                    </div>
+                  </motion.div>
                 </motion.div>
               </div>
 

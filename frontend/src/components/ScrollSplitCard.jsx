@@ -36,6 +36,7 @@ export default function ScrollSplitCard({
   const trackRef = useRef(null);
   const cardsRowRef = useRef(null);
   const indicatorRef = useRef(null);
+  const indicatorInnerRef = useRef(null);
   const panelsRef = useRef([]);
   const frontsRef = useRef([]);
   const backsRef = useRef([]);
@@ -45,8 +46,37 @@ export default function ScrollSplitCard({
 
     const total = cards.length;
     const center = (total - 1) / 2;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ctx = gsap.context(() => {
+      // Entrance scrub: 0% opacity at viewport bottom -> 100% visible at viewport middle
+      if (!prefersReducedMotion && indicatorInnerRef.current) {
+        const revealKids = Array.from(indicatorInnerRef.current.children);
+        if (revealKids.length) {
+          gsap.fromTo(
+            revealKids,
+            { opacity: 0, y: 34 },
+            {
+              opacity: 1,
+              y: 0,
+              stagger: 0.1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: trackRef.current,
+                start: "top 95%",
+                end: "top 50%",
+                scrub: 0.35,
+                refreshPriority: -2,
+                invalidateOnRefresh: true
+              }
+            }
+          );
+        }
+      }
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trackRef.current,
@@ -148,21 +178,23 @@ export default function ScrollSplitCard({
         
         {/* Top Starting Indicator & Section Header */}
         <div ref={indicatorRef} className="ssc-indicator">
-          {title && (
-            <h2 className="ssc-header-title">
-              {title}
-            </h2>
-          )}
-          {subtitle && (
-            <p className="ssc-header-subtitle">
-              {subtitle}
-            </p>
-          )}
-          {scrollText && (
-            <p className="ssc-indicator-text">
-              {scrollText} <span className="ssc-arrow">↓</span>
-            </p>
-          )}
+          <div ref={indicatorInnerRef} className="ssc-indicator-inner">
+            {title && (
+              <h2 className="ssc-header-title">
+                {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="ssc-header-subtitle">
+                {subtitle}
+              </p>
+            )}
+            {scrollText && (
+              <p className="ssc-indicator-text">
+                {scrollText} <span className="ssc-arrow">↓</span>
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Multi-Panel Split Card Container (Dynamic width for 5 panels) */}

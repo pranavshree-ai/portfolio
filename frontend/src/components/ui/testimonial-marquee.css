@@ -1,0 +1,234 @@
+/* Testimonial marquee: opposite-moving rows of review cards, hover to hold and lift.
+   Every colour and size is a variable. */
+
+.tsm {
+  --tsm-card: #0f1015;
+  --tsm-card-hover: #14151c;
+  --tsm-line: rgba(255, 255, 255, 0.08);
+  --tsm-line-hover: rgba(255, 255, 255, 0.2);
+  --tsm-text: rgba(244, 244, 246, 0.86);
+  --tsm-name: #f4f4f6;
+  --tsm-dim: rgba(244, 244, 246, 0.45);
+  --tsm-star: #ffc65c;
+  --tsm-star-off: rgba(255, 255, 255, 0.14);
+  --tsm-avatar-text: rgba(10, 10, 14, 0.82);
+  --tsm-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --tsm-shadow-hover: 0 24px 50px -22px rgba(0, 0, 0, 0.85);
+  --tsm-gap: 16px;
+  --tsm-width: 340px;
+  --tsm-fade: 12%;
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-sans);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--tsm-fade),
+    #000 calc(100% - var(--tsm-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--tsm-fade),
+    #000 calc(100% - var(--tsm-fade)),
+    transparent
+  );
+}
+
+/* light colour set: from any [data-theme="light"] ancestor, or on .tsm itself */
+:where([data-theme="light"]) .tsm,
+body.theme-light .tsm,
+.tsm[data-theme="light"] {
+  --tsm-card: #ffffff;
+  --tsm-card-hover: #ffffff;
+  --tsm-line: rgb(20 20 23 / 0.08);
+  --tsm-line-hover: rgb(20 20 23 / 0.16);
+  --tsm-text: rgb(20 20 23 / 0.82);
+  --tsm-name: #141417;
+  --tsm-dim: rgb(20 20 23 / 0.55);
+  --tsm-star: #e8a317;
+  --tsm-star-off: rgb(20 20 23 / 0.12);
+  --tsm-shadow: 0 1px 2px rgba(60, 40, 20, 0.04);
+  --tsm-shadow-hover: 0 22px 44px -22px rgba(60, 40, 20, 0.3);
+}
+
+.tsm-row {
+  overflow: hidden;
+  padding-block: 14px; /* room for the lifted card and its shadow */
+}
+
+.tsm-track {
+  display: flex;
+  width: max-content;
+  animation: tsm-slide var(--tsm-dur, 60s) linear infinite;
+  animation-direction: var(--tsm-way, normal);
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+/* each copy carries a trailing gap, so moving by exactly half the track is seamless */
+.tsm-group {
+  display: flex;
+  gap: var(--tsm-gap);
+  padding-right: var(--tsm-gap);
+}
+
+@keyframes tsm-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tsm.is-live .tsm-track {
+  animation-play-state: running;
+}
+
+.tsm.is-live .tsm-row:hover .tsm-track,
+.tsm.is-live .tsm-row:focus-within .tsm-track,
+.tsm.is-live .tsm-row.is-held .tsm-track {
+  animation-play-state: paused;
+}
+
+.tsm-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--tsm-width);
+  margin: 0;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--tsm-card);
+  border: 1px solid var(--tsm-line);
+  box-shadow: var(--tsm-shadow);
+  outline: none;
+  text-align: left;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .tsm-card:hover {
+    transform: translateY(-8px) scale(1.015);
+  }
+}
+
+.tsm-card:hover,
+.tsm-card.is-lift,
+.tsm-card:focus-visible {
+  background: var(--tsm-card-hover);
+  border-color: var(--tsm-line-hover);
+  box-shadow: var(--tsm-shadow-hover);
+}
+
+.tsm-card.is-lift,
+.tsm-card:focus-visible {
+  transform: translateY(-8px) scale(1.015);
+}
+
+.tsm-stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.tsm-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--tsm-star-off);
+}
+
+.tsm-stars svg.is-on {
+  fill: var(--tsm-star);
+}
+
+.tsm-quote {
+  flex: 1;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--tsm-text);
+}
+
+.tsm-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tsm-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tsm-avatar-text);
+}
+
+.tsm-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.tsm-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tsm-name);
+}
+
+.tsm-role {
+  font-size: 12.5px;
+  color: var(--tsm-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .tsm {
+    --tsm-width: 284px;
+    --tsm-gap: 12px;
+    --tsm-fade: 8%;
+  }
+  .tsm-card {
+    padding: 18px;
+  }
+  .tsm-quote {
+    font-size: 14px;
+  }
+}
+
+/* reduced motion: rows stand still and scroll by hand */
+@media (prefers-reduced-motion: reduce) {
+  .tsm-track {
+    animation: none;
+  }
+  .tsm-clone {
+    display: none;
+  }
+  .tsm-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tsm-row::-webkit-scrollbar {
+    display: none;
+  }
+  .tsm-group {
+    padding-inline: 10vw;
+  }
+  .tsm-card,
+  .tsm-card:hover,
+  .tsm-card.is-lift {
+    transition: none;
+    transform: none;
+  }
+}

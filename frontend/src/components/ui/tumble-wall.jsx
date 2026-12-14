@@ -563,7 +563,7 @@ export function TumbleWall({
   return (
     <div className={`tw-section ${className}`} ref={containerRef}>
       {/* Header Bar */}
-      <div className="tw-header-bar">
+      <div className="tw-header-bar" data-section-reveal>
         <span className="yaros-section-tag tw-tag">Complete Engineering Toolkit</span>
         <h2 className="tw-title">Interactive Production Toolkit</h2>
         <p className="tw-subtitle">
@@ -572,7 +572,7 @@ export function TumbleWall({
       </div>
 
       {/* Controls & Filter Bar */}
-      <div className="tw-controls-row">
+      <div className="tw-controls-row" data-section-reveal>
         {/* Category Filters */}
         <div className="tw-filters">
           {CATEGORIES.map((cat) => (

@@ -40,12 +40,12 @@ import Model3DScrollCanvas from './components/Model3DScrollCanvas';
 import MagneticDock from './components/MagneticDock';
 import SkewedCarousel from './components/SkewedCarousel';
 import ScrollSplitCard from './components/ScrollSplitCard';
-import Signature from './components/ui/signature';
+import ParticleMorph from './components/ui/particle-morph';
 import TextRepel from './components/ui/text-repel';
-import OrbitCards from './components/ui/orbit-cards';
 import OrbitCardStack from './components/ui/orbit-card-stack';
 import TumbleWall from './components/ui/tumble-wall';
-import PrismCarousel from './components/ui/prism-carousel';
+import ExperienceFlipGrid from './components/ExperienceFlipGrid';
+import ImpactMarqueeSection from './components/ImpactMarqueeSection';
 import LoadingScreen from './components/LoadingScreen';
 import { CustomEase } from 'gsap/CustomEase';
 
@@ -533,37 +533,6 @@ export default function App() {
   const toolkitItems = content.toolkit?.length ? content.toolkit : DEFAULT_TOOLKIT_ITEMS;
   const exp = content.experience || {};
   const eduList = content.education || [];
-
-  const experienceItems = [
-    {
-      id: 'fourise',
-      src: '/images/experience/card_fourise.png',
-      alt: 'Fourise Software Solutions - Data Analytics & AI/ML Intern',
-      title: exp.company || 'Fourise Software Solutions Pvt. Ltd.',
-      subtitle: `${exp.role || 'Data Analytics Intern – AI/ML'} · ${exp.location || 'Pune'} (${exp.period || 'Jul 2026 – Present'})`
-    },
-    {
-      id: 'dypatil',
-      src: '/images/experience/card_dypatil.png',
-      alt: 'DY Patil Technical Campus - Master of Computer Applications (MCA)',
-      title: eduList[0]?.institution || 'DY Patil Technical Campus, Talsande',
-      subtitle: `${eduList[0]?.degree || 'Master of Computer Applications (MCA)'} · ${eduList[0]?.period || 'Jun 2025 – Mar 2027 (Expected)'}`
-    },
-    {
-      id: 'shivaji',
-      src: '/images/experience/card_shivaji.png',
-      alt: 'Shivaji University - Bachelor of Computer Applications (BCA)',
-      title: eduList[1]?.institution || 'Shivaji University, Kolhapur',
-      subtitle: `${eduList[1]?.degree || 'Bachelor of Computer Applications (BCA)'} · ${eduList[1]?.period || 'May 2023 – May 2025'}`
-    },
-    {
-      id: 'autonomous',
-      src: '/images/experience/card_autonomous.png',
-      alt: 'Autonomous Systems & Open Source Production Frameworks',
-      title: 'Autonomous Systems & Open Source',
-      subtitle: 'Agent-525 · Asteri Orchestration · PetrolSeq (2024 – Present)'
-    }
-  ];
   const about = content.about || {};
   const publicWorkList = content.publicWork || PUBLIC_WORK;
   const faqList = (content.faq?.length >= 10 ? content.faq : FAQS);
@@ -577,7 +546,6 @@ export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDockVisible, setIsDockVisible] = useState(false);
   const [currentSection, setCurrentSection] = useState('home');
-  const [activeExpIdx, setActiveExpIdx] = useState(0);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -738,7 +706,7 @@ export default function App() {
       );
     });
 
-    // 6. Unified Staggered Section Entrance Reveal Animations
+    // 6. Unified Staggered Section Entrance Reveal Animations (0% -> 100% by viewport middle)
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion) {
       const revealBlocks = document.querySelectorAll("[data-section-reveal]");
@@ -752,12 +720,12 @@ export default function App() {
           {
             opacity: 1,
             y: 0,
-            stagger: 0.14,
-            ease: "power3.out",
+            stagger: 0.1,
+            ease: "none",
             scrollTrigger: {
               trigger: block,
-              start: "top 90%",
-              end: "top 56%",
+              start: "top 95%",
+              end: "top 50%",
               scrub: 0.35,
               refreshPriority: -2,
               invalidateOnRefresh: true
@@ -1114,91 +1082,41 @@ export default function App() {
             overlayColor="#000000"
             seed={83.7}
           />
-          <div className="site-container">
-            <div className="yaros-credential-header" data-section-reveal>
-              <span className="yaros-section-tag">{content.impact?.sectionTag || "Telemetry & Precision"}</span>
-              <h2 className="yaros-credential-title">{content.impact?.heading || "Impact & Telemetry"}</h2>
-              <p className="yaros-credential-sub">{content.impact?.subheading || "Measured in production, not notebooks."}</p>
-              <p className="yaros-credential-desc">
-                {content.impact?.description || "Every system is engineered against measurable latency budgets, verified precision thresholds, and robust containerized infrastructure."}
-              </p>
-            </div>
-
-            {/* Pillars Row (Same Card Boxes with Expanded Width) */}
-            <div className="yaros-pillars-row" data-section-reveal>
-              {impactPillars.map((p, i) => (
-                <div key={p.tag || i} className="yaros-pillar-box">
-                  <span className="yaros-pillar-box-shade" aria-hidden="true" />
-                  <div className="yaros-pillar-box-header">
-                    <span className="yaros-pillar-box-tag">{p.tag}</span>
-                    <span className="yaros-pillar-box-dot" />
-                  </div>
-                  <h3 className="yaros-pillar-box-title">{p.title}</h3>
-                  <p className="yaros-pillar-box-desc">{p.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* HorizonX Orbit Cards: Exact Architecture (https://horizonx.so/tools/orbit-cards) */}
-            <OrbitCards
-              items={technicalMetrics}
-              orbitRadius={380}
-              cardWidth={285}
-              cardHeight={235}
-              duration={26}
-              direction="clockwise"
-              autoplay={true}
-              pauseOnHover={true}
-              draggable={true}
-            />
-          </div>
+          <ImpactMarqueeSection
+            sectionTag={content.impact?.sectionTag || "Telemetry & Precision"}
+            heading={content.impact?.heading || "Impact & Telemetry"}
+            subheading={content.impact?.subheading || "Measured in production, not notebooks."}
+            description={content.impact?.description || "Every system is engineered against strict latency budgets, verified precision thresholds, and robust containerized infrastructure."}
+            metrics={technicalMetrics}
+            pillars={impactPillars}
+            onCtaClick={() => scrollToSection('contact')}
+          />
         </section>
 
         {/* ==============================================================
-          9. EXPERIENCE, EDUCATION & TECH ECOSYSTEM SECTION
-          Fourise Software Solutions + DY Patil MCA / BCA + Tech Ecosystem
+          9. EXPERIENCE, ABOUT & INTERACTIVE ML STACK STONE-IVORY BAND
+          Scroll-driven organic color transition in/out + Bento Grid + About + TumbleWall
          ============================================================== */}
-        <section className="yaros-about-section" id="experience">
-          <div className="site-container">
-
-            <div className="yaros-about-header" data-section-reveal>
-              <h2 className="yaros-about-title">Experience</h2>
-              <p className="yaros-about-sub">Engineering background.</p>
-            </div>
-
-            {/* WebGL Prism Coverflow Carousel with Full Technical Content on Cards */}
-            <div className="yaros-experience-prism-wrap" style={{
-              position: 'relative',
-              width: '100%',
-              marginBottom: '40px'
-            }}>
-              <PrismCarousel
-                items={experienceItems}
-                aspect={1.63}
-                size={0.84}
-                neighborScale={0.70}
-                gap={26}
-                radius={24}
-                saturation={0}
-                dim={0.25}
-                sweep={1}
-                sweepDuration={1.1}
-                dispersion={1.2}
-                autoplay={true}
-                interval={5.5}
-                loop={true}
-                captions={false}
-                controls={true}
-                draggable={true}
-                wheel={false}
-                pauseOnHover={true}
-                onIndexChange={(idx) => setActiveExpIdx(idx)}
-                style={{ height: '660px', minHeight: '560px', width: '100%' }}
-              />
-            </div>
+        <div className="stone-ivory-flow-band expbento-flow-band" id="experience">
+          <div className="stone-ivory-flow-grain" aria-hidden="true"></div>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="above"
+            overlayColor="#d6d2c9"
+            edgeColor="#d1cdc4"
+            seed={94.2}
+          />
+          <div className="site-container" style={{ position: 'relative', zIndex: 2 }}>
+            {/* Asymmetric 2x2 Editorial Bento Grid */}
+            <ExperienceFlipGrid
+              experience={exp}
+              education={eduList}
+              general={general}
+              onNavigate={scrollToSection}
+            />
 
             {/* About Narrative Box */}
-            <div className="yaros-about-content-box" data-section-reveal>
+            <div className="yaros-about-content-box" id="about-narrative-box" data-section-reveal>
               {/* Left Photo */}
               <div className="yaros-about-photo-wrapper">
                 <img
@@ -1254,9 +1172,22 @@ export default function App() {
               </div>
             </div>
 
+          </div>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="bottom"
+            overlayColor="#000000"
+            seed={107.6}
+          />
+        </div>
+
+        {/* ==============================================================
+          9.5 INTERACTIVE PRODUCTION TOOLKIT (DARK STAGE)
+         ============================================================== */}
+        <section className="yaros-about-section" id="toolkit-section">
+          <div className="site-container">
             {/* Tumble Wall Component (@reactbits.dev/docs/components/tumble-wall) */}
             <TumbleWall items={toolkitItems} />
-
           </div>
         </section>
 
@@ -1308,11 +1239,19 @@ export default function App() {
         </section>
 
         {/* ==============================================================
-          11. CONTACT / GET IN TOUCH SECTION
+          11. CONTACT / GET IN TOUCH STONE-IVORY STUDIO BAND
           Real contact info: pranav.shree96@gmail.com, LinkedIn, GitHub
          ============================================================== */}
-        <section className="yaros-contact-section" id="contact">
-          <div className="site-container">
+        <div className="stone-ivory-flow-band contact-flow-band" id="contact">
+          <div className="stone-ivory-flow-grain" aria-hidden="true"></div>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="above"
+            overlayColor="#d6d2c9"
+            edgeColor="#d1cdc4"
+            seed={121.8}
+          />
+          <div className="site-container" style={{ position: 'relative', zIndex: 2 }}>
 
             <div className="yaros-contact-header" data-section-reveal>
               <h2 className="yaros-contact-title">Let's build something intelligent.</h2>
@@ -1453,12 +1392,12 @@ export default function App() {
                   pranav.shree96@gmail.com <ArrowUpRight size={16} />
                 </a>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
+                <div className="contact-social-links">
                   <a
                     href="https://www.linkedin.com/in/pranav-jadhav-mlops"
                     target="_blank"
                     rel="noreferrer"
-                    style={{ color: '#38BDF8', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    className="contact-social-link contact-social-link--linkedin"
                   >
                     <Globe size={15} /> linkedin.com/in/pranav-jadhav-mlops
                   </a>
@@ -1466,7 +1405,7 @@ export default function App() {
                     href="https://github.com/shreecloudai"
                     target="_blank"
                     rel="noreferrer"
-                    style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    className="contact-social-link contact-social-link--github"
                   >
                     <Code size={15} /> github.com/shreecloudai
                   </a>
@@ -1474,7 +1413,7 @@ export default function App() {
                     href="https://huggingface.co/shreecloud"
                     target="_blank"
                     rel="noreferrer"
-                    style={{ color: '#F59E0B', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    className="contact-social-link contact-social-link--hf"
                   >
                     <Cpu size={15} /> huggingface.co/shreecloud
                   </a>
@@ -1488,7 +1427,13 @@ export default function App() {
             </div>
 
           </div>
-        </section>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="bottom"
+            overlayColor="#000000"
+            seed={137.4}
+          />
+        </div>
 
         {/* ==============================================================
           12. FAQ ORBIT CARD STACK SECTION (@componentry/orbit-card-stack)
@@ -1510,45 +1455,23 @@ export default function App() {
         </section>
 
         {/* ==============================================================
-          13. FOOTER
+          13. FOOTER (PURE BLACK + WHITE PARTICLE MORPH: NAME & SPHERE)
          ============================================================== */}
-        <footer className="yaros-footer">
-          <div className="site-container">
-            <div className="yaros-footer-inner">
-              <div className="footer-left">
-                <a
-                  href="#home"
-                  className="footer-logo-signature"
-                  onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-                  aria-label="PRANAV JADHAV - Scroll to top"
-                >
-                  <Signature
-                    text="PRANAV JADHAV"
-                    color="#FFFFFF"
-                    fontSize={72}
-                    duration={1.2}
-                    delay={0.15}
-                    inView={true}
-                    once={false}
-                    chromatic={true}
-                  />
-                </a>
-                <p className="footer-copy">
-                  Machine Learning Engineer specializing in LLMOps, MLOps, Generative AI, and low-latency production pipelines.
-                </p>
-              </div>
-
-              <div className="footer-right">
-                <div className="footer-links">
-                  <a href="https://github.com/shreecloudai" target="_blank" rel="noreferrer">GitHub</a>
-                  <a href="https://huggingface.co/shreecloud" target="_blank" rel="noreferrer">HuggingFace</a>
-                  <a href="https://www.linkedin.com/in/pranav-jadhav-mlops" target="_blank" rel="noreferrer">LinkedIn</a>
-                  <a href="mailto:pranav.shree96@gmail.com">Email</a>
-                </div>
-                <div className="footer-credits">
-                  © {new Date().getFullYear()} Pranav Jadhav. Production ML &amp; LLMOps Engineering Portfolio.
-                </div>
-              </div>
+        <footer className="yaros-footer yaros-particle-footer">
+          <ParticleMorph
+            word="PRANAV JADHAV"
+            shapes={['text', 'sphere']}
+            intervals={[10, 4]}
+            count={22000}
+            size={3.8}
+            light={false}
+            colors={['#ffffff', '#ededf2', '#ffffff']}
+            controls={false}
+            className="yaros-particle-morph"
+          />
+          <div className="site-container yaros-particle-footer-meta">
+            <div className="footer-credits footer-credits--centered">
+              © {new Date().getFullYear()} Pranav Jadhav. Production ML &amp; LLMOps Engineering Portfolio.
             </div>
           </div>
         </footer>
