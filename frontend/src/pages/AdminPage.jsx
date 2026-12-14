@@ -963,6 +963,36 @@ export default function AdminPage() {
                     </div>
 
                     <div className="admin-input-group">
+                      <label className="admin-label">Background Video URL (.mp4 / .webm)</label>
+                      <input
+                        type="text"
+                        className="admin-input"
+                        placeholder="/videos/project_demo.mp4"
+                        value={project.video || ''}
+                        onChange={(e) => {
+                          const updated = [...draft.projects];
+                          updated[idx] = { ...updated[idx], video: e.target.value };
+                          setDraft(prev => ({ ...prev, projects: updated }));
+                        }}
+                      />
+                    </div>
+
+                    <div className="admin-input-group">
+                      <label className="admin-label">Project Logo URL</label>
+                      <input
+                        type="text"
+                        className="admin-input"
+                        placeholder="/images/tools/qdrant.svg?v=2"
+                        value={project.logo || ''}
+                        onChange={(e) => {
+                          const updated = [...draft.projects];
+                          updated[idx] = { ...updated[idx], logo: e.target.value };
+                          setDraft(prev => ({ ...prev, projects: updated }));
+                        }}
+                      />
+                    </div>
+
+                    <div className="admin-input-group">
                       <label className="admin-label">GitHub Repository Link</label>
                       <input
                         type="url"

@@ -13,7 +13,7 @@
 }
 
 :root {
-  --bg-pitch-black: #030305;
+  --bg-pitch-black: #070709;
   --bg-card: rgba(255, 255, 255, 0.02);
   --bg-card-hover: rgba(255, 255, 255, 0.04);
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -23,8 +23,9 @@
   --text-subtle: rgba(255, 255, 255, 0.4);
   --accent-cyan: #38BDF8;
   --accent-teal-glow: rgba(56, 189, 248, 0.16);
+  --font-display: 'Anton', Impact, 'Plus Jakarta Sans', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-signature: 'Great Vibes', 'Alex Brush', cursive;
 }
 
@@ -522,7 +523,8 @@ body.theme-light .magnetic-dock {
   padding: 0;
 }
 
-html, body {
+html,
+body {
   background-color: var(--bg-pitch-black);
   color: var(--text-pure-white);
   font-family: var(--font-sans);
@@ -547,35 +549,13 @@ html, body {
 .portfolio-app-root {
   position: relative;
   width: 100%;
-  background: transparent;
+  background-color: var(--bg-pitch-black);
 }
 
 .yaros-viewport {
   position: relative;
   width: 100%;
-  background: transparent;
-}
-
-/* ==============================================================
-   SILK AURORA WEBGL BACKGROUND (@componentry/silk-aurora)
-   Fixed background with 50% opacity (within 40-60% requirement)
-   Excludes Lotus Section (#section2 is solid #000000)
-   ============================================================== */
-.yaros-silk-aurora-bg {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.50; /* 50% opacity strictly within 40-60% */
-  overflow: hidden;
-}
-
-.yaros-silk-aurora-bg canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
+  background-color: var(--bg-pitch-black);
 }
 
 .site-container {
@@ -707,7 +687,7 @@ html, body {
   font-size: clamp(34px, 3.5vw, 44px);
   color: #FFFFFF;
   text-decoration: none;
-  text-shadow: 
+  text-shadow:
     0 0 12px rgba(255, 255, 255, 0.85),
     0 0 25px rgba(255, 255, 255, 0.5),
     0 0 45px rgba(56, 189, 248, 0.3);
@@ -813,6 +793,7 @@ html, body {
     opacity: 0;
     transform: translateY(-12px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -878,8 +859,8 @@ html, body {
   image-rendering: -webkit-optimize-contrast;
   filter: contrast(1.05) brightness(1.02);
   will-change: transform, opacity;
-  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), 
-              opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Portrait Entrance Animation: Automatically appears moving from down to up */
@@ -918,13 +899,27 @@ html, body {
 }
 
 @keyframes smokePlumeLeft {
-  0% { transform: scale(1) translateY(0); opacity: 0.55; }
-  100% { transform: scale(1.1) translateY(-25px); opacity: 0.75; }
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(1.1) translateY(-25px);
+    opacity: 0.75;
+  }
 }
 
 @keyframes smokePlumeRight {
-  0% { transform: scale(1) translateY(0); opacity: 0.55; }
-  100% { transform: scale(1.08) translateY(-30px); opacity: 0.72; }
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(1.08) translateY(-30px);
+    opacity: 0.72;
+  }
 }
 
 /* Content Layer Overlapping Chest */
@@ -971,7 +966,7 @@ html, body {
 .yaros-name-italic {
   font-style: italic;
   color: #FFFFFF;
-  text-shadow: 
+  text-shadow:
     0 0 14px rgba(255, 255, 255, 0.95),
     0 0 30px rgba(255, 255, 255, 0.85),
     0 0 60px rgba(56, 189, 248, 0.6),
@@ -1046,8 +1041,13 @@ html, body {
 }
 
 @keyframes typingCursorBlink {
-  0% { opacity: 0.15; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0.15;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
 
 .yaros-tech-text-hero {
@@ -1083,8 +1083,15 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 @keyframes titleFade {
-  0% { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Framer / Certified ML Expert Badge */
@@ -1185,6 +1192,7 @@ body.theme-light .yaros-tech-text-hero {
   .yaros-tools-section {
     padding: 45px 0 35px;
   }
+
   .yaros-tools-carousel-wrap {
     height: 250px;
   }
@@ -1195,11 +1203,11 @@ body.theme-light .yaros-tech-text-hero {
    ============================================================== */
 .yaros-marquee-bar {
   width: 100%;
-  background: rgba(0, 0, 0, 0.65);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: clamp(24px, 3vh, 34px) 0;
-  margin: clamp(24px, 3.5vh, 44px) 0;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  padding: clamp(20px, 2.6vh, 28px) 0;
+  margin: 0;
   overflow: hidden;
   position: relative;
   z-index: 20;
@@ -1215,8 +1223,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 @keyframes marqueeGlide {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.333%);
+  }
 }
 
 .yaros-marquee-item {
@@ -1227,9 +1240,9 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .marquee-dot {
-  color: var(--accent-cyan);
+  color: #0284c7;
   font-size: 14px;
-  opacity: 0.85;
+  opacity: 0.92;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1239,10 +1252,10 @@ body.theme-light .yaros-tech-text-hero {
 .marquee-text {
   font-family: var(--font-sans);
   font-size: clamp(13px, 1.1vw, 15px);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(20, 20, 22, 0.85);
 }
 
 /* ==============================================================
@@ -1271,19 +1284,46 @@ body.theme-light .yaros-tech-text-hero {
 /* ==========================================================================
    Dedicated Skills & Tech Stack Section (Separated from 3D Lotus)
    ========================================================================== */
+/* ==========================================================================
+   Unified Seamless Warm Stone-Ivory Studio Band (#identity-pass + #skills)
+   ========================================================================== */
+.stone-ivory-flow-band {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(ellipse 85% 60% at 50% 35%,
+      #e5e3da 0%,
+      #dcdad0 54%,
+      #cecbc1 100%);
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 18;
+}
+
+.stone-ivory-flow-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/noise.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.032;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .yaros-skills-section {
   position: relative;
   width: 100%;
-  min-height: 85vh;
+  min-height: 78vh;
   background: transparent;
+  border-top: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 110px 24px 90px;
+  padding: 56px 24px 160px;
   box-sizing: border-box;
   z-index: 5;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .yaros-skills-header {
@@ -1302,10 +1342,10 @@ body.theme-light .yaros-tech-text-hero {
   gap: 8px;
   padding: 6px 16px;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #38bdf8;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(20, 20, 22, 0.06);
+  border: 1px solid rgba(20, 20, 22, 0.16);
+  color: #141416;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1316,17 +1356,18 @@ body.theme-light .yaros-tech-text-hero {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: #0284c7;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
 }
 
 .yaros-skills-title {
-  font-family: var(--font-sans);
-  font-size: clamp(32px, 4.2vw, 54px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.6vw, 66px);
+  font-weight: 400;
+  letter-spacing: 0.018em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: #141416;
   margin: 0;
 }
 
@@ -1335,7 +1376,7 @@ body.theme-light .yaros-tech-text-hero {
   font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 400;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(20, 20, 22, 0.72);
   max-width: 640px;
   margin: 0;
 }
@@ -1439,7 +1480,7 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-reveal-statement {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(22px, 2.5vw, 36px);
   font-weight: 500;
   line-height: 1.58;
@@ -1481,10 +1522,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-services-title {
-  font-family: var(--font-serif);
-  font-size: clamp(48px, 5.5vw, 80px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin: 0 0 10px 0;
 }
@@ -1653,9 +1697,11 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-work-intro-title .yaros-title-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.016em;
 }
 
 .yaros-work-intro-desc-wrap {
@@ -1715,10 +1761,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-projects-title {
-  font-family: var(--font-serif);
-  font-size: clamp(48px, 5.5vw, 80px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin: 0 0 10px 0;
 }
@@ -1730,10 +1779,11 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-projects-sub .yaros-title-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-size: 28px;
   letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 /* 3. Deck Visual Skins (Active when clustered in fanned deck, fade out on scroll) */
@@ -1792,13 +1842,11 @@ body.theme-light .yaros-tech-text-hero {
 .deck-card-pinstripes {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 4px,
-    rgba(255, 255, 255, 0.035) 4px,
-    rgba(255, 255, 255, 0.035) 5px
-  );
+  background: repeating-linear-gradient(90deg,
+      transparent,
+      transparent 4px,
+      rgba(255, 255, 255, 0.035) 4px,
+      rgba(255, 255, 255, 0.035) 5px);
   pointer-events: none;
 }
 
@@ -1873,26 +1921,32 @@ body.theme-light .yaros-tech-text-hero {
   .yaros-projects-subheading-wrap {
     opacity: 0;
   }
+
   .yaros-case-card-0 {
     transform: translate3d(595px, -800px, 0) scale(0.4) rotate(10deg);
     z-index: 1;
   }
+
   .yaros-case-card-1 {
     transform: translate3d(115px, -800px, 0) scale(0.4) rotate(15deg);
     z-index: 2;
   }
+
   .yaros-case-card-2 {
     transform: translate3d(545px, -1315px, 0) scale(0.4) rotate(-5deg);
     z-index: 3;
   }
+
   .yaros-case-card-3 {
     transform: translate3d(65px, -1255px, 0) scale(0.4) rotate(5deg);
     z-index: 4;
   }
+
   .yaros-case-card-4 {
     transform: translate3d(520px, -1800px, 0) scale(0.4) rotate(-5deg);
     z-index: 5;
   }
+
   .yaros-case-card-5 {
     transform: translate3d(90px, -1800px, 0) scale(0.4) rotate(5deg);
     z-index: 6;
@@ -1904,31 +1958,39 @@ body.theme-light .yaros-tech-text-hero {
     min-height: auto;
     padding: 60px 0;
   }
+
   .yaros-work-intro-container {
     flex-direction: column;
     text-align: center;
   }
+
   .yaros-work-intro-left {
     width: 100%;
     max-width: 100%;
   }
+
   .yaros-work-intro-deck-anchor {
     display: none;
   }
+
   .yaros-cases-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+
   .yaros-case-card {
     height: 480px;
     transform: none !important;
   }
+
   .yaros-card-deck-skin {
     display: none;
   }
+
   .deck-card-yours-overlay {
     display: none;
   }
+
   .yaros-projects-subheading-wrap {
     opacity: 1 !important;
     transform: none !important;
@@ -2048,12 +2110,14 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-cta-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 46px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.016em;
   color: var(--text-pure-white);
-  line-height: 1.15;
+  line-height: 1.02;
 }
 
 .yaros-cta-desc {
@@ -2070,11 +2134,11 @@ body.theme-light .yaros-tech-text-hero {
    7. CREDENTIAL & STATS SECTION (YAROS.ME)
    ============================================================== */
 .yaros-credential-section {
-  padding: 120px 0 160px;
-  border-top: 1px solid var(--border-subtle);
-  background: transparent;
+  padding: 72px 0 160px;
+  border-top: none;
+  background: #000000;
   position: relative;
-  z-index: 20;
+  z-index: 23;
 }
 
 .yaros-credential-header {
@@ -2083,10 +2147,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-credential-title {
-  font-family: var(--font-serif);
-  font-size: clamp(44px, 5.2vw, 76px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin-bottom: 8px;
 }
@@ -2116,22 +2183,20 @@ body.theme-light .yaros-tech-text-hero {
 
 .yaros-pillar-box {
   position: relative;
-  background: linear-gradient(
-    140deg,
-    #000000 0%,
-    #0e121a 20%,
-    #212836 40%,
-    #46536b 62%,
-    #8896ad 80%,
-    #d1dbe8 92%,
-    #ffffff 100%
-  );
+  background: linear-gradient(140deg,
+      #000000 0%,
+      #0e121a 20%,
+      #212836 40%,
+      #46536b 62%,
+      #8896ad 80%,
+      #d1dbe8 92%,
+      #ffffff 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.65);
   border-radius: 18px;
   padding: 22px 20px;
   box-sizing: border-box;
   overflow: hidden;
-  box-shadow: 
+  box-shadow:
     0 22px 48px rgba(0, 0, 0, 0.75),
     inset 0 1px 3px rgba(255, 255, 255, 0.45);
   display: flex;
@@ -2144,7 +2209,7 @@ body.theme-light .yaros-tech-text-hero {
 
 .yaros-pillar-box:hover {
   border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 
+  box-shadow:
     0 22px 50px rgba(0, 0, 0, 0.85),
     0 0 25px rgba(56, 189, 248, 0.22),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
@@ -2325,17 +2390,17 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .metric-number {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 46px;
   font-weight: 400;
   color: #ffffff;
-  line-height: 1.05;
+  line-height: 1.02;
   margin-bottom: 12px;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.018em;
 }
 
 .metric-label {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11.5px;
   color: rgba(255, 255, 255, 0.65);
   text-transform: uppercase;
@@ -2442,8 +2507,8 @@ body.theme-light .yaros-tech-text-hero {
 .yaros-about-section {
   padding: 120px 0;
   position: relative;
-  z-index: 20;
-  background: transparent;
+  z-index: 23;
+  background: #000000;
 }
 
 .yaros-about-header {
@@ -2451,10 +2516,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-about-title {
-  font-family: var(--font-serif);
-  font-size: clamp(44px, 5.2vw, 76px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin-bottom: 8px;
 }
@@ -2510,9 +2578,11 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-about-narrative {
-  font-family: var(--font-serif);
-  font-size: clamp(26px, 2.8vw, 36px);
-  line-height: 1.4;
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.5vw, 33px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.38;
   color: var(--text-pure-white);
   margin-bottom: 20px;
 }
@@ -2540,9 +2610,9 @@ body.theme-light .yaros-tech-text-hero {
 .yaros-testimonials-section {
   padding: 120px 0;
   border-top: 1px solid var(--border-subtle);
-  background: transparent;
+  background: #000000;
   position: relative;
-  z-index: 20;
+  z-index: 23;
 }
 
 .yaros-testimonials-grid {
@@ -2597,10 +2667,10 @@ body.theme-light .yaros-tech-text-hero {
    ============================================================== */
 .yaros-contact-section {
   padding: 140px 0;
-  background: transparent;
+  background: #000000;
   border-top: 1px solid var(--border-subtle);
   position: relative;
-  z-index: 20;
+  z-index: 23;
 }
 
 .yaros-contact-header {
@@ -2608,10 +2678,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-contact-title {
-  font-family: var(--font-serif);
-  font-size: clamp(40px, 4.8vw, 72px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 76px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin-bottom: 8px;
 }
@@ -2690,7 +2763,8 @@ body.theme-light .yaros-tech-text-hero {
   gap: 16px;
 }
 
-.form-input, .form-textarea {
+.form-input,
+.form-textarea {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
@@ -2702,7 +2776,8 @@ body.theme-light .yaros-tech-text-hero {
   transition: border-color 0.2s ease;
 }
 
-.form-input:focus, .form-textarea:focus {
+.form-input:focus,
+.form-textarea:focus {
   border-color: var(--border-active);
   background: rgba(255, 255, 255, 0.05);
 }
@@ -2750,12 +2825,14 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .talk-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 38px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  text-transform: uppercase;
   color: var(--text-pure-white);
-  line-height: 1.15;
+  line-height: 1.05;
 }
 
 .talk-desc {
@@ -2830,9 +2907,9 @@ body.theme-light .yaros-tech-text-hero {
 .yaros-faq-section {
   padding: 120px 0;
   border-top: 1px solid var(--border-subtle);
-  background: transparent;
+  background: #000000;
   position: relative;
-  z-index: 20;
+  z-index: 23;
 }
 
 .yaros-faq-header {
@@ -2840,10 +2917,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 .yaros-faq-title {
-  font-family: var(--font-serif);
-  font-size: clamp(40px, 4.8vw, 72px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 76px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: var(--text-pure-white);
   margin-top: 8px;
 }
@@ -2915,9 +2995,9 @@ body.theme-light .yaros-tech-text-hero {
 .yaros-footer {
   padding: 80px 0 130px 0;
   border-top: 1px solid var(--border-subtle);
-  background: transparent;
+  background: #000000;
   position: relative;
-  z-index: 20;
+  z-index: 23;
 }
 
 .yaros-footer-inner {
@@ -3048,23 +3128,23 @@ body.theme-light .yaros-tech-text-hero {
   .yaros-cases-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .yaros-service-row {
     grid-template-columns: 1fr;
   }
-  
+
   .yaros-about-content-box {
     grid-template-columns: 1fr;
   }
-  
+
   .yaros-contact-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .yaros-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .yaros-testimonials-grid {
     grid-template-columns: 1fr;
   }
@@ -3074,15 +3154,15 @@ body.theme-light .yaros-tech-text-hero {
   .yaros-header {
     padding: 24px;
   }
-  
+
   .yaros-ambient-orb {
     display: none;
   }
-  
+
   .form-input-pair {
     grid-template-columns: 1fr;
   }
-  
+
   .yaros-footer-inner {
     flex-direction: column;
   }
@@ -3140,11 +3220,11 @@ body.theme-light .yaros-tech-text-hero {
 
   /* Compact section vertical paddings for phone view: eliminate excess dead space */
   .yaros-skills-section {
-    padding: 44px 0 36px !important;
+    padding: 44px 0 68px !important;
   }
 
   .yaros-credential-section {
-    padding: 44px 0 36px !important;
+    padding: 58px 0 36px !important;
   }
 
   .yaros-about-section {
@@ -3192,7 +3272,7 @@ body.theme-light .yaros-tech-text-hero {
   }
 
   .yaros-experience-prism-wrap,
-  .yaros-experience-prism-wrap > div,
+  .yaros-experience-prism-wrap>div,
   .yaros-experience-prism-wrap [role="region"] {
     height: 310px !important;
     min-height: 280px !important;
@@ -3232,9 +3312,9 @@ body.theme-light .yaros-tech-text-hero {
   opacity: 1;
   transform: scale(1);
   filter: blur(0px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
-              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
   cursor: pointer;
 }
@@ -3361,6 +3441,13 @@ body.theme-light .yaros-tech-text-hero {
 }
 
 @keyframes pulseHint {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.75; }
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
 }

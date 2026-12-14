@@ -29,16 +29,19 @@
 }
 
 .tw-title {
-  font-family: var(--font-serif, 'Playfair Display', serif);
-  font-size: clamp(28px, 3.2vw, 42px);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-style: normal;
   font-weight: 400;
+  letter-spacing: 0.016em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: #ffffff;
   margin: 0 0 8px 0;
 }
 
 .tw-subtitle {
-  font-family: var(--font-body, -apple-system, sans-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #a1a1aa;
   max-width: 620px;

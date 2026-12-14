@@ -32,20 +32,19 @@ import {
 } from 'lucide-react';
 import './App.css';
 import { usePortfolio } from './context/PortfolioContext';
-import SmokeType from './components/SmokeType';
-import Smoke3DCanvas from './components/Smoke3DCanvas';
+import PendulumHero from './components/PendulumHero';
+import LanyardIdSection from './components/LanyardIdSection';
+import LaptopShowcaseSection from './components/LaptopShowcaseSection';
+import OrganicColorTransition from './components/OrganicColorTransition';
 import Model3DScrollCanvas from './components/Model3DScrollCanvas';
 import MagneticDock from './components/MagneticDock';
 import SkewedCarousel from './components/SkewedCarousel';
 import ScrollSplitCard from './components/ScrollSplitCard';
-import CaseStudyFlipStack from './components/ui/case-study-flip-stack';
 import Signature from './components/ui/signature';
 import TextRepel from './components/ui/text-repel';
-import SilkAurora from './components/ui/silk-aurora';
 import OrbitCards from './components/ui/orbit-cards';
 import OrbitCardStack from './components/ui/orbit-card-stack';
 import TumbleWall from './components/ui/tumble-wall';
-import TechText from './components/ui/tech-text';
 import PrismCarousel from './components/ui/prism-carousel';
 import LoadingScreen from './components/LoadingScreen';
 import { CustomEase } from 'gsap/CustomEase';
@@ -56,24 +55,24 @@ CustomEase.create("yarosEase", "0.44, 0, 0.56, 1");
 
 // Production ML & LLMOps Tech Stack Logos
 const TECH_STACK_LOGOS = [
-  { name: 'Python', src: '/images/tools/python.svg' },
-  { name: 'PyTorch', src: '/images/tools/pytorch.svg' },
-  { name: 'Hugging Face', src: '/images/tools/huggingface.svg' },
-  { name: 'Qdrant', src: '/images/tools/qdrant.svg' },
-  { name: 'Docker', src: '/images/tools/docker.svg' },
-  { name: 'MLflow', src: '/images/tools/mlflow.svg' },
-  { name: 'LangChain', src: '/images/tools/langchain.svg' },
-  { name: 'Claude API', src: '/images/tools/claude.svg' },
-  { name: 'vLLM', src: '/images/tools/vllm.svg' },
-  { name: 'ONNX Runtime', src: '/images/tools/onnx.svg' },
-  { name: 'FastAPI', src: '/images/tools/fastapi.svg' },
-  { name: 'AWS', src: '/images/tools/aws.svg' }
+  { name: 'Python', src: '/images/tools/python.svg?v=2' },
+  { name: 'PyTorch', src: '/images/tools/pytorch.svg?v=2' },
+  { name: 'Hugging Face', src: '/images/tools/huggingface.svg?v=2' },
+  { name: 'Qdrant', src: '/images/tools/qdrant.svg?v=2' },
+  { name: 'Docker', src: '/images/tools/docker.svg?v=2' },
+  { name: 'MLflow', src: '/images/tools/mlflow.svg?v=2' },
+  { name: 'LangChain', src: '/images/tools/langchain.svg?v=2' },
+  { name: 'Claude API', src: '/images/tools/claude.svg?v=2' },
+  { name: 'vLLM', src: '/images/tools/vllm.svg?v=2' },
+  { name: 'ONNX Runtime', src: '/images/tools/onnx.svg?v=2' },
+  { name: 'FastAPI', src: '/images/tools/fastapi.svg?v=2' },
+  { name: 'AWS', src: '/images/tools/aws.svg?v=2' }
 ];
 
 
 
 
-// 6 Flagship Projects formatted for @componentry/case-study-flip-stack (Glassmorphism & Black Aesthetic)
+// 6 Flagship Projects formatted for Full-Screen Video & Sliding Glass Tab Showcase
 const MEASURABLE_WORK_PROJECTS = [
   {
     number: "01",
@@ -81,6 +80,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "GRGPT: 1M+ Vector Tender & Gov Resolution RAG",
     description: "Domain-restricted RAG assistant indexing 100K+ PDFs in Qdrant with Sentence-BERT embeddings, delivering 2-3s query latency across 1,037,086 indexed vector chunks with zero hallucination.",
     image: "/images/project_grgpt.png",
+    logo: "/images/tools/qdrant.svg?v=2",
+    video: "",
     imageAlt: "GRGPT architecture and vector search query dashboard",
     background: "linear-gradient(135deg, rgba(185, 75, 10, 0.45) 0%, rgba(28, 15, 10, 0.88) 55%, rgba(10, 8, 6, 0.96) 100%)",
     accentColor: "#f97316",
@@ -93,6 +94,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "LLM-Eval: Dual AI-Judge Observability Platform",
     description: "Automated production LLM telemetry pipeline comparing Claude and GPT judges with Pydantic structured output validation, achieving 94% evaluator agreement and sub-50ms p50 inference.",
     image: "/images/project_llmeval.png",
+    logo: "/images/tools/claude.svg?v=2",
+    video: "",
     imageAlt: "LLM-Eval telemetry and model evaluation dashboard",
     background: "linear-gradient(135deg, rgba(6, 135, 155, 0.45) 0%, rgba(10, 24, 30, 0.88) 55%, rgba(6, 12, 16, 0.96) 100%)",
     accentColor: "#22d3ee",
@@ -105,6 +108,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "DistilBERT MLOps: Quantized Real-Time Classifier",
     description: "End-to-end production pipeline with fine-tuned DistilBERT, Feast online feature store, INT8 quantization (1.8× speedup to 42ms p50), and zero-downtime Nginx canary routing.",
     image: "/images/project_distilbert.svg",
+    logo: "/images/tools/huggingface.svg?v=2",
+    video: "",
     imageAlt: "DistilBERT MLOps architecture and canary deployment pipeline",
     background: "linear-gradient(135deg, rgba(200, 10, 100, 0.45) 0%, rgba(30, 12, 22, 0.88) 55%, rgba(12, 6, 10, 0.96) 100%)",
     accentColor: "#f43f5e",
@@ -117,6 +122,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "RAG Document Q&A: Enterprise Hybrid Intelligence",
     description: "Hybrid retrieval platform merging dense Sentence-BERT FAISS semantic embeddings with sparse Rank-BM25 keyword search, powered by Claude API and chunk-level citation audit trails.",
     image: "/images/project_rag_qa.svg",
+    logo: "/images/tools/langchain.svg?v=2",
+    video: "",
     imageAlt: "Enterprise Hybrid Document Intelligence Platform",
     background: "linear-gradient(135deg, rgba(65, 45, 190, 0.45) 0%, rgba(16, 14, 36, 0.88) 55%, rgba(8, 6, 16, 0.96) 100%)",
     accentColor: "#818cf8",
@@ -129,6 +136,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "Agentic Content Suite: Planner → Writer → Critic",
     description: "Autonomous multi-agent orchestration pipeline with dynamic few-shot prompt injection, Pydantic structured output validation, rubric scoring loops, and SSE streaming (75% time reduction).",
     image: "/images/project_agentic.svg",
+    logo: "/images/tools/openai.svg?v=2",
+    video: "",
     imageAlt: "Agentic Content Suite multi-agent architecture",
     background: "linear-gradient(135deg, rgba(32, 95, 45, 0.45) 0%, rgba(10, 26, 18, 0.88) 55%, rgba(6, 14, 10, 0.96) 100%)",
     accentColor: "#34d399",
@@ -141,6 +150,8 @@ const MEASURABLE_WORK_PROJECTS = [
     title: "Vision Classifier: ResNet-18 with Grad-CAM Saliency",
     description: "Transfer learning image classification system achieving 93.7% accuracy on CIFAR-10 with Grad-CAM saliency heatmaps for model interpretability, MLflow experiment tracking, and AWS S3 registry.",
     image: "/images/project_vision.svg",
+    logo: "/images/tools/pytorch.svg?v=2",
+    video: "",
     imageAlt: "Vision Classifier Grad-CAM saliency heatmaps",
     background: "linear-gradient(135deg, rgba(90, 25, 95, 0.45) 0%, rgba(24, 10, 28, 0.88) 55%, rgba(12, 5, 14, 0.96) 100%)",
     accentColor: "#c084fc",
@@ -559,13 +570,8 @@ export default function App() {
   const general = content.general || {};
 
   const [isLoading, setIsLoading] = useState(true);
-  const [portraitRevealed, setPortraitRevealed] = useState(false);
-  const [isTyping, setIsTyping] = useState(true);
-  const [typingPhase, setTypingPhase] = useState('none'); // 'none' | 'greeting' | 'headline' | 'done'
-  const [typedGreeting, setTypedGreeting] = useState('');
-  const [typedHeadline, setTypedHeadline] = useState('');
+  const [heroRevealed, setHeroRevealed] = useState(false);
 
-  const [headingIndex, setHeadingIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -587,75 +593,6 @@ export default function App() {
 
   const lenisRef = useRef(null);
   const cardsRef = useRef([]);
-
-  // Cycle Hero Heading every 3.2s only after typing intro completes
-  useEffect(() => {
-    if (isLoading || isTyping) return;
-    const timer = setInterval(() => {
-      setHeadingIndex((prev) => (prev + 1) % rotatingHeadings.length);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [isLoading, isTyping, rotatingHeadings.length]);
-
-  const greetingRef = useRef("I'm Pranav");
-  greetingRef.current = heroData.mainGreeting || "I'm Pranav";
-  const headlineRef = useRef("DEEP LEARNING SPECIALIST.");
-  headlineRef.current = rotatingHeadings[0] || "DEEP LEARNING SPECIALIST.";
-
-  // Bulletproof timestamp-based Typewriter Intro Sequence:
-  // "I'm Pranav" -> Headline -> TechText interactive takeover
-  useEffect(() => {
-    if (typingPhase !== 'greeting' && typingPhase !== 'headline') return;
-
-    let animId;
-    let startTimestamp = null;
-    const target = typingPhase === 'greeting' ? greetingRef.current : headlineRef.current;
-    const speed = typingPhase === 'greeting' ? 50 : 35; // ms per character
-    const totalDuration = target.length * speed;
-
-    const tick = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const elapsed = timestamp - startTimestamp;
-      const count = Math.min(target.length, Math.floor(elapsed / speed));
-
-      if (typingPhase === 'greeting') {
-        setTypedGreeting(target.slice(0, count));
-      } else {
-        setTypedHeadline(target.slice(0, count));
-      }
-
-      if (elapsed < totalDuration) {
-        animId = requestAnimationFrame(tick);
-      } else {
-        // Ensure complete string is rendered cleanly
-        if (typingPhase === 'greeting') {
-          setTypedGreeting(target);
-          setTimeout(() => {
-            setTypingPhase('headline');
-          }, 200);
-        } else {
-          setTypedHeadline(target);
-          setTimeout(() => {
-            setTypingPhase('done');
-            setIsTyping(false);
-          }, 450);
-        }
-      }
-    };
-
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [typingPhase]);
-
-  // Safety fallback if loading screen is skipped or hot-reloaded
-  useEffect(() => {
-    if (!isLoading && !portraitRevealed) {
-      setPortraitRevealed(true);
-      if (typingPhase === 'none') {
-        setTypingPhase('greeting');
-      }
-    }
-  }, [isLoading, portraitRevealed, typingPhase]);
 
   // Initialize Lenis + GSAP ScrollTrigger
   useEffect(() => {
@@ -690,6 +627,7 @@ export default function App() {
         { id: 'capabilities', match: 'capabilities' },
         { id: 'section2', match: 'skills' },
         { id: 'skills', match: 'skills' },
+        { id: 'identity-pass', match: 'home' },
         { id: 'home', match: 'home' }
       ];
 
@@ -799,6 +737,35 @@ export default function App() {
         }
       );
     });
+
+    // 6. Unified Staggered Section Entrance Reveal Animations
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      const revealBlocks = document.querySelectorAll("[data-section-reveal]");
+      revealBlocks.forEach((block) => {
+        const targets = block.children && block.children.length > 1
+          ? Array.from(block.children)
+          : [block];
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 34 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.14,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: block,
+              start: "top 90%",
+              end: "top 56%",
+              scrub: 0.35,
+              refreshPriority: -2,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      });
+    }
 
     // Ensure ScrollTrigger accurately measures heights and respects true DOM order after initial layout
     const refreshTimer = setTimeout(() => {
@@ -963,13 +930,7 @@ export default function App() {
   ];
 
   const handleStartReveal = () => {
-    // 1. Portrait appears with upward glide (down to up) as soon as loader dissolve starts
-    setPortraitRevealed(true);
-
-    // 2. Typing indicator starts right as portrait glides up
-    setTimeout(() => {
-      setTypingPhase('greeting');
-    }, 280);
+    setHeroRevealed(true);
   };
 
   const handleLoadingComplete = () => {
@@ -992,809 +953,666 @@ export default function App() {
   return (
     <>
       {isLoading && (
-        <LoadingScreen 
-          onStartReveal={handleStartReveal} 
-          onComplete={handleLoadingComplete} 
+        <LoadingScreen
+          onStartReveal={handleStartReveal}
+          onComplete={handleLoadingComplete}
         />
       )}
       <div className="yaros-viewport">
 
-      {/* Persistent Fluid Silk Aurora WebGL Background (@componentry/silk-aurora) */}
-      <div className="yaros-silk-aurora-bg" aria-hidden="true">
-        <SilkAurora
-          className="h-full w-full min-h-0 bg-transparent"
-          speed={0.8}
-          intensity={1.05}
-          grain={0.65}
-          vignette={0.85}
-          mouseInfluence={0.85}
-          interactive={true}
-          style={{ width: '100%', height: '100%', minHeight: '100%' }}
+        {/* ==============================================================
+            1. HERO SECTION (INTERACTIVE 3D PENDULUM WIPER)
+           ============================================================== */}
+        <PendulumHero
+          heroData={heroData}
+          scrollToSection={scrollToSection}
+          mobileMenuOpen={mobileMenuOpen}
+          setMobileMenuOpen={setMobileMenuOpen}
+          isReady={heroRevealed || !isLoading}
         />
-      </div>
 
-      {/* ==============================================================
-          1. HERO SECTION (EXACT YAROS.ME AESTHETIC)
-          Cutout silhouette portrait with cyan rim lighting, glowing cursive
-          signature, minimalist 3-line hamburger, and ethereal typography bloom.
-         ============================================================== */}
-      <section className="yaros-hero-section" id="home">
-        
-        {/* Interactive 3D Background Canvas */}
-        <Smoke3DCanvas />
+        {/* ==============================================================
+            1.5 & 1.8 SEAMLESS WARM STONE-IVORY STUDIO BAND
+            Combines Lanyard ID Card & Production ML Stack on one unified canvas
+           ============================================================== */}
+        <div className="stone-ivory-flow-band">
+          <div className="stone-ivory-flow-grain" aria-hidden="true"></div>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="above"
+            overlayColor="#d6d2c9"
+            edgeColor="#d1cdc4"
+            hideUntilScroll={true}
+            seed={11.3}
+          />
+          <LanyardIdSection
+            aboutData={about}
+            heroData={heroData}
+            scrollToSection={scrollToSection}
+          />
 
-        {/* Ambient Teal Spotlight behind head */}
-        <div className="yaros-ambient-spotlight" aria-hidden="true"></div>
-
-        {/* Dual Atmospheric Smoke Pillars */}
-        <div className="yaros-hero-smoke-pillar left" aria-hidden="true"></div>
-        <div className="yaros-hero-smoke-pillar right" aria-hidden="true"></div>
-
-        <div className="yaros-hero-ground-fog" aria-hidden="true"></div>
-
-        {/* Header / Navigation Bar — Minimalist matching reference image */}
-        <header className="yaros-header">
-          <a 
-            href="#home" 
-            className="yaros-signature-logo" 
-            onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-            aria-label="Homepage"
-          >
-            {heroData.navBrand || "PranavJadhav"}
-          </a>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {/* Minimalist 3-Line Hamburger Menu */}
-            <button 
-              className="yaros-hamburger-btn" 
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation"
-            >
-              <span className={`yaros-bar ${mobileMenuOpen ? 'open-1' : ''}`}></span>
-              <span className={`yaros-bar ${mobileMenuOpen ? 'open-2' : ''}`}></span>
-              <span className={`yaros-bar ${mobileMenuOpen ? 'open-3' : ''}`}></span>
-            </button>
-          </div>
-        </header>
-
-        {/* Mobile / Fullscreen Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="yaros-nav-drawer">
-            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); setMobileMenuOpen(false); }}>TECH STACK</a>
-            <a href="#capabilities" onClick={(e) => { e.preventDefault(); scrollToSection('capabilities'); setMobileMenuOpen(false); }}>WORK THAT MEASURABLE</a>
-            <a href="#automation" onClick={(e) => { e.preventDefault(); scrollToSection('automation'); setMobileMenuOpen(false); }}>AUTOMATION</a>
-            <a href="#impact" onClick={(e) => { e.preventDefault(); scrollToSection('impact'); setMobileMenuOpen(false); }}>IMPACT</a>
-            <a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); setMobileMenuOpen(false); }}>EXPERIENCE</a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); setMobileMenuOpen(false); }}>CONTACT</a>
-            <button 
-              className="yaros-contact-btn drawer-contact-btn" 
-              onClick={() => { setMobileMenuOpen(false); scrollToSection('contact'); }}
-            >
-              Contact
-            </button>
-          </div>
-        )}
-
-        {/* Hero Centerpiece: Portrait + Text Overlap */}
-        <div className="yaros-hero-center">
-          
-          {/* Portrait Layer: Silhouette portrait with cyan rim lighting & upward entrance */}
-          <div className={`yaros-portrait-container ${portraitRevealed ? 'portrait-revealed' : 'portrait-hidden'}`}>
-            <img 
-              src="/images/pranav_hero.png" 
-              alt="Pranav Jadhav - Generative AI Engineer" 
-              className="yaros-portrait-img" 
-            />
+          {/* ==============================================================
+              PRODUCTION METRICS MARQUEE TICKER
+              Positioned seamlessly between ID Card & Tech Stack in stone-ivory
+             ============================================================== */}
+          <div className="yaros-marquee-bar">
+            <div className="yaros-marquee-track">
+              {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((metric, idx) => (
+                <div key={idx} className="yaros-marquee-item">
+                  <span className="marquee-dot">✦</span>
+                  <span className="marquee-text">{metric}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Foreground Typography Layer with Radiant Ethereal Glow */}
-          <div className="yaros-hero-content-layer">
-            
-            {/* Ambient Luminous Text Halo Aura */}
-            <div className="yaros-hero-text-glow-aura" aria-hidden="true"></div>
-
-            {/* "I'm Pranav" with Typewriter Intro & ReactBits TechText blueprint vector animation */}
-            <h1 className="sr-only">{heroData.mainGreeting || "I'm Pranav"} - {rotatingHeadings[headingIndex] || rotatingHeadings[0]}</h1>
-            <div className="yaros-headline-pre-tech-wrap" aria-hidden="true">
-              {isTyping && typingPhase !== 'done' ? (
-                <span className="yaros-typed-text">
-                  {typedGreeting}
-                  {typingPhase === 'greeting' && <span className="yaros-typing-cursor"></span>}
-                </span>
-              ) : (
-                <TechText
-                  text={heroData.mainGreeting || "I'm Pranav"}
-                  fontFamily="'Instrument Serif', Georgia, serif"
-                  fontWeight={400}
-                  fontSize="inherit"
-                  color="currentColor"
-                  accentColor="#38bdf8"
-                  align="center"
-                  reach={200}
-                  strokeWidth={1.5}
-                  lineStyle="dashed"
-                  dashLength={4}
-                  dashGap={2}
-                  specks={16}
-                  selection={true}
-                  labels={true}
-                  draggable={true}
-                  bounce={0.4}
-                  sweep={true}
-                  speed={1}
-                  clickKick={true}
-                  intro="none"
-                  guides={false}
-                  className="yaros-tech-text-hero"
-                />
-              )}
+          {/* ==============================================================
+              SKILLS & TOOLS SECTION (Dedicated, separated from Lotus)
+              3D Skewed Carousel with large tactile cards, wide perspective, and infinite continuous auto-scroll
+             ============================================================== */}
+          <section className="yaros-skills-section" id="skills">
+            <div className="yaros-skills-header" data-section-reveal>
+              <h2 className="yaros-skills-title">Production ML &amp; LLMOps Stack</h2>
+              <p className="yaros-skills-subtitle">
+                Battle-tested frameworks, vector search engines, inference runtimes &amp; MLOps infrastructure
+              </p>
             </div>
 
-            {/* Cycling Headline with Typewriter Intro & ReactBits TechText blueprint vector animation */}
-            <div className="yaros-headline-main-wrapper" aria-hidden="true">
-              {isTyping && typingPhase !== 'done' ? (
-                <span className="yaros-typed-text">
-                  {typedHeadline}
-                  {typingPhase === 'headline' && <span className="yaros-typing-cursor"></span>}
-                </span>
-              ) : (
-                <TechText
-                  key={headingIndex}
-                  text={rotatingHeadings[headingIndex] || rotatingHeadings[0]}
-                  fontFamily="'Instrument Serif', Georgia, serif"
-                  fontWeight={400}
-                  fontSize="inherit"
-                  letterSpacing={0.02}
-                  color="currentColor"
-                  accentColor="#38bdf8"
-                  align="center"
-                  reach={200}
-                  strokeWidth={1.5}
-                  lineStyle="dashed"
-                  dashLength={4}
-                  dashGap={2}
-                  specks={16}
-                  selection={true}
-                  labels={true}
-                  draggable={true}
-                  bounce={0.4}
-                  sweep={true}
-                  speed={1}
-                  clickKick={true}
-                  intro="none"
-                  guides={false}
-                  className="yaros-tech-text-hero"
-                />
-              )}
+            <div className="yaros-skills-carousel-container" data-section-reveal>
+              <SkewedCarousel
+                items={TECH_STACK_LOGOS}
+                initialIndex={0}
+                cardWidth={165}
+                cardHeight={190}
+                rotation={48}
+                inactiveScale={0.82}
+                perspective={850}
+                borderRadius={22}
+                autoScroll={true}
+                autoScrollSpeed={0.35}
+                showControls={true}
+                showDots={true}
+              />
             </div>
-
-            {/* Contact Translucent Pill Button */}
-            <button 
-              className="yaros-contact-btn" 
-              onClick={() => scrollToSection('contact')}
-              id="hero-contact-btn"
-            >
-              {heroData.contactButtonText || "Contact"}
-            </button>
-
-            {/* Production ML & LLMOps Badge */}
-            <div className="yaros-framer-badge">
-              <span className="badge-bolt-icon">⚡</span>
-              <span>{heroData.roleBadge || "Production ML & LLMOps Engineer"}</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ==============================================================
-          SKILLS & TOOLS SECTION (Dedicated, separated from Lotus)
-          3D Skewed Carousel with large tactile cards, wide perspective, and infinite continuous auto-scroll
-         ============================================================== */}
-      <section className="yaros-skills-section" id="skills">
-        <div className="yaros-skills-header">
-          <div className="yaros-skills-badge">
-            <span className="yaros-skills-badge-dot"></span>
-            <span>CORE ENGINEERING TOOLKIT</span>
-          </div>
-          <h2 className="yaros-skills-title">Production ML &amp; LLMOps Stack</h2>
-          <p className="yaros-skills-subtitle">
-            Battle-tested frameworks, vector search engines, inference runtimes &amp; MLOps infrastructure
-          </p>
-        </div>
-
-        <div className="yaros-skills-carousel-container">
-          <SkewedCarousel
-            items={TECH_STACK_LOGOS}
-            initialIndex={0}
-            cardWidth={165}
-            cardHeight={190}
-            rotation={48}
-            inactiveScale={0.82}
-            perspective={850}
-            borderRadius={22}
-            autoScroll={true}
-            autoScrollSpeed={0.35}
-            showControls={true}
-            showDots={true}
+          </section>
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="bottom"
+            overlayColor="#000000"
+            seed={27.9}
           />
         </div>
-      </section>
 
-      {/* ==============================================================
+        {/* ==============================================================
           2. STICKY SCROLL REVEAL SECTION WITH 3D FLOWER & STATEMENT
           - Scroll (Image 2): Lotus appears cleanly and blooms to wide open flower
           - Then: Statement text appears below the flower, illuminating word-by-word
          ============================================================== */}
-      <section className="yaros-reveal-track" id="section2">
-        <div className="yaros-reveal-sticky">
-          
-          {/* 3D Blooming Magnolia Flower Canvas (Scrubbed 0 -> 197 frames) */}
-          <Model3DScrollCanvas />
+        <section className="yaros-reveal-track" id="section2">
+          <div className="yaros-reveal-sticky">
 
-          {/* Statement Text Positioned OVER the flower stem with @componentry/text-repel physics */}
-          <div className="yaros-reveal-content">
-            <div className="yaros-reveal-statement">
-              <TextRepel
-                words={revealWords}
-                className="justify-center text-center w-full"
-                wordClassName="reveal-word"
-                radius={130}
-                strength={50}
-                mode="repel"
-              />
+            {/* 3D Blooming Magnolia Flower Canvas (Scrubbed 0 -> 197 frames) */}
+            <Model3DScrollCanvas />
+
+            {/* Statement Text Positioned OVER the flower stem with @componentry/text-repel physics */}
+            <div className="yaros-reveal-content">
+              <div className="yaros-reveal-statement">
+                <TextRepel
+                  words={revealWords}
+                  className="justify-center text-center w-full"
+                  wordClassName="reveal-word"
+                  radius={130}
+                  strength={50}
+                  mode="repel"
+                />
+              </div>
             </div>
+
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* ==============================================================
-          3. PRODUCTION METRICS MARQUEE TICKER
-          Infinite continuous gliding technical achievements ticker
+        {/* ==============================================================
+          4 & 5. UNIFIED LAPTOP SHOWCASE + WORK THAT MEASURABLE
+          Single section: Laptop zooms completely full-screen into the
+          interactive 6-card CaseStudyFlipStack with zero duplicate break
          ============================================================== */}
-      <div className="yaros-marquee-bar">
-        <div className="yaros-marquee-track">
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((metric, idx) => (
-            <div key={idx} className="yaros-marquee-item">
-              <span className="marquee-dot">✦</span>
-              <span className="marquee-text">{metric}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ==============================================================
-          5. WORK THAT MEASURABLE (@componentry/case-study-flip-stack)
-          Exact design matching @componentry/case-study-flip-stack
-          Featuring 6 Flagship Projects with 3D folding flip animation
-         ============================================================== */}
-      <section id="capabilities" className="csfs-wrapper-section">
-        <CaseStudyFlipStack
-          items={projectsList}
+        <LaptopShowcaseSection
+          projects={projectsList}
           heading="Work that Measurable."
         />
-      </section>
 
-      {/* ==============================================================
+        {/* ==============================================================
           5.5 AUTOMATION PROJECTS: SCROLL SPLIT CARD (@componentry/scroll-split-card)
           Exact scroll-driven 3-panel split, 3D flip, and autonomous project reveal
          ============================================================== */}
-      <section className="ssc-section" id="automation">
-        <ScrollSplitCard
-          imageSrc="/images/split_card_cover.jpg"
-          cards={automationItems}
-          title={content.automation?.heading || "From Manual Processes to AI-Powered Systems."}
-          subtitle={content.automation?.subheading || "AI That Doesn’t Just Think - It Executes"}
-          scrollText="Scroll down"
-        />
-      </section>
+        <section className="ssc-section">
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="above"
+            overlayColor="#d6d2c9"
+            edgeColor="#d1cdc4"
+            seed={61.4}
+          />
+          <div id="automation">
+            <ScrollSplitCard
+              imageSrc="/images/split_card_cover.jpg"
+              cards={automationItems}
+              title={content.automation?.heading || "From Manual Processes to AI-Powered Systems."}
+              subtitle={content.automation?.subheading || "AI That Doesn’t Just Think - It Executes"}
+              scrollText="Scroll down"
+            />
+          </div>
+        </section>
 
-      {/* ==============================================================
+        {/* ==============================================================
           8. TECHNICAL IMPACT & METRICS SECTION
          ============================================================== */}
-      <section className="yaros-credential-section" id="impact">
-        <div className="site-container">
-          <div className="yaros-credential-header">
-            <span className="yaros-section-tag">{content.impact?.sectionTag || "Telemetry & Precision"}</span>
-            <h2 className="yaros-credential-title">{content.impact?.heading || "Impact & Telemetry"}</h2>
-            <p className="yaros-credential-sub">{content.impact?.subheading || "Measured in production, not notebooks."}</p>
-            <p className="yaros-credential-desc">
-              {content.impact?.description || "Every system is engineered against measurable latency budgets, verified precision thresholds, and robust containerized infrastructure."}
-            </p>
-          </div>
-
-          {/* Pillars Row (Same Card Boxes with Expanded Width) */}
-          <div className="yaros-pillars-row">
-            {impactPillars.map((p, i) => (
-              <div key={p.tag || i} className="yaros-pillar-box">
-                <span className="yaros-pillar-box-shade" aria-hidden="true" />
-                <div className="yaros-pillar-box-header">
-                  <span className="yaros-pillar-box-tag">{p.tag}</span>
-                  <span className="yaros-pillar-box-dot" />
-                </div>
-                <h3 className="yaros-pillar-box-title">{p.title}</h3>
-                <p className="yaros-pillar-box-desc">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* HorizonX Orbit Cards: Exact Architecture (https://horizonx.so/tools/orbit-cards) */}
-          <OrbitCards
-            items={technicalMetrics}
-            orbitRadius={380}
-            cardWidth={285}
-            cardHeight={235}
-            duration={26}
-            direction="clockwise"
-            autoplay={true}
-            pauseOnHover={true}
-            draggable={true}
+        <section className="yaros-credential-section" id="impact">
+          <OrganicColorTransition
+            mode="bottom-solid"
+            place="above"
+            overlayColor="#000000"
+            seed={83.7}
           />
-        </div>
-      </section>
+          <div className="site-container">
+            <div className="yaros-credential-header" data-section-reveal>
+              <span className="yaros-section-tag">{content.impact?.sectionTag || "Telemetry & Precision"}</span>
+              <h2 className="yaros-credential-title">{content.impact?.heading || "Impact & Telemetry"}</h2>
+              <p className="yaros-credential-sub">{content.impact?.subheading || "Measured in production, not notebooks."}</p>
+              <p className="yaros-credential-desc">
+                {content.impact?.description || "Every system is engineered against measurable latency budgets, verified precision thresholds, and robust containerized infrastructure."}
+              </p>
+            </div>
 
-      {/* ==============================================================
+            {/* Pillars Row (Same Card Boxes with Expanded Width) */}
+            <div className="yaros-pillars-row" data-section-reveal>
+              {impactPillars.map((p, i) => (
+                <div key={p.tag || i} className="yaros-pillar-box">
+                  <span className="yaros-pillar-box-shade" aria-hidden="true" />
+                  <div className="yaros-pillar-box-header">
+                    <span className="yaros-pillar-box-tag">{p.tag}</span>
+                    <span className="yaros-pillar-box-dot" />
+                  </div>
+                  <h3 className="yaros-pillar-box-title">{p.title}</h3>
+                  <p className="yaros-pillar-box-desc">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* HorizonX Orbit Cards: Exact Architecture (https://horizonx.so/tools/orbit-cards) */}
+            <OrbitCards
+              items={technicalMetrics}
+              orbitRadius={380}
+              cardWidth={285}
+              cardHeight={235}
+              duration={26}
+              direction="clockwise"
+              autoplay={true}
+              pauseOnHover={true}
+              draggable={true}
+            />
+          </div>
+        </section>
+
+        {/* ==============================================================
           9. EXPERIENCE, EDUCATION & TECH ECOSYSTEM SECTION
           Fourise Software Solutions + DY Patil MCA / BCA + Tech Ecosystem
          ============================================================== */}
-      <section className="yaros-about-section" id="experience">
-        <div className="site-container">
-          
-          <div className="yaros-about-header">
-            <h2 className="yaros-about-title">Experience</h2>
-            <p className="yaros-about-sub">Engineering background.</p>
-          </div>
+        <section className="yaros-about-section" id="experience">
+          <div className="site-container">
 
-          {/* WebGL Prism Coverflow Carousel with Full Technical Content on Cards */}
-          <div className="yaros-experience-prism-wrap" style={{ 
-            position: 'relative', 
-            width: '100%', 
-            marginBottom: '40px'
-          }}>
-            <PrismCarousel
-              items={experienceItems}
-              aspect={1.63}
-              size={0.84}
-              neighborScale={0.70}
-              gap={26}
-              radius={24}
-              saturation={0}
-              dim={0.25}
-              sweep={1}
-              sweepDuration={1.1}
-              dispersion={1.2}
-              autoplay={true}
-              interval={5.5}
-              loop={true}
-              captions={false}
-              controls={true}
-              draggable={true}
-              wheel={false}
-              pauseOnHover={true}
-              onIndexChange={(idx) => setActiveExpIdx(idx)}
-              style={{ height: '660px', minHeight: '560px', width: '100%' }}
-            />
-          </div>
+            <div className="yaros-about-header" data-section-reveal>
+              <h2 className="yaros-about-title">Experience</h2>
+              <p className="yaros-about-sub">Engineering background.</p>
+            </div>
 
-          {/* About Narrative Box */}
-          <div className="yaros-about-content-box">
-            {/* Left Photo */}
-            <div className="yaros-about-photo-wrapper">
-              <img 
-                src={about.photo || "/images/pranav_about.png"} 
-                alt="Pranav Jadhav - Machine Learning Engineer" 
-                className="yaros-about-profile-img"
+            {/* WebGL Prism Coverflow Carousel with Full Technical Content on Cards */}
+            <div className="yaros-experience-prism-wrap" style={{
+              position: 'relative',
+              width: '100%',
+              marginBottom: '40px'
+            }}>
+              <PrismCarousel
+                items={experienceItems}
+                aspect={1.63}
+                size={0.84}
+                neighborScale={0.70}
+                gap={26}
+                radius={24}
+                saturation={0}
+                dim={0.25}
+                sweep={1}
+                sweepDuration={1.1}
+                dispersion={1.2}
+                autoplay={true}
+                interval={5.5}
+                loop={true}
+                captions={false}
+                controls={true}
+                draggable={true}
+                wheel={false}
+                pauseOnHover={true}
+                onIndexChange={(idx) => setActiveExpIdx(idx)}
+                style={{ height: '660px', minHeight: '560px', width: '100%' }}
               />
             </div>
 
-            {/* Right Story */}
-            <div className="yaros-about-text-wrapper">
-              <span className="yaros-section-tag">{about.sectionTag || "About Pranav"}</span>
-              <p className="yaros-about-narrative">
-                {about.headline || "I work at the intersection of machine learning and production engineering — building systems that retrieve, reason, evaluate, optimize and deploy."}
-              </p>
-              <p className="yaros-about-narrative-sub">
-                {about.description || "My technical focus spans model training, transformer fine-tuning, RAG pipelines, vector search at scale, LLM-as-judge evaluation frameworks, inference optimization (ONNX/vLLM), and reproducible MLOps infrastructure."}
-              </p>
+            {/* About Narrative Box */}
+            <div className="yaros-about-content-box" data-section-reveal>
+              {/* Left Photo */}
+              <div className="yaros-about-photo-wrapper">
+                <img
+                  src={about.photo || "/images/pranav_about.png"}
+                  alt="Pranav Jadhav - Machine Learning Engineer"
+                  className="yaros-about-profile-img"
+                />
+              </div>
 
-              {/* Direct links row */}
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '24px' }}>
-                <a 
-                  href={general.githubUrl || "https://github.com/shreecloudai"} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="cert-pill"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Code size={15} className="text-cyan" />
-                  <span>GitHub</span>
-                </a>
-                <a 
-                  href={general.huggingFaceUrl || "https://huggingface.co/shreecloud"} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="cert-pill"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Cpu size={15} className="text-cyan" />
-                  <span>HuggingFace</span>
-                </a>
-                <a 
-                  href={general.linkedinUrl || "https://www.linkedin.com/in/pranav-jadhav-mlops"} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="cert-pill"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Globe size={15} className="text-cyan" />
-                  <span>LinkedIn Profile</span>
-                </a>
+              {/* Right Story */}
+              <div className="yaros-about-text-wrapper">
+                <span className="yaros-section-tag">{about.sectionTag || "About Pranav"}</span>
+                <p className="yaros-about-narrative">
+                  {about.headline || "I work at the intersection of machine learning and production engineering — building systems that retrieve, reason, evaluate, optimize and deploy."}
+                </p>
+                <p className="yaros-about-narrative-sub">
+                  {about.description || "My technical focus spans model training, transformer fine-tuning, RAG pipelines, vector search at scale, LLM-as-judge evaluation frameworks, inference optimization (ONNX/vLLM), and reproducible MLOps infrastructure."}
+                </p>
+
+                {/* Direct links row */}
+                <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '24px' }}>
+                  <a
+                    href={general.githubUrl || "https://github.com/shreecloudai"}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cert-pill"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Code size={15} className="text-cyan" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={general.huggingFaceUrl || "https://huggingface.co/shreecloud"}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cert-pill"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Cpu size={15} className="text-cyan" />
+                    <span>HuggingFace</span>
+                  </a>
+                  <a
+                    href={general.linkedinUrl || "https://www.linkedin.com/in/pranav-jadhav-mlops"}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cert-pill"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Globe size={15} className="text-cyan" />
+                    <span>LinkedIn Profile</span>
+                  </a>
+                </div>
               </div>
             </div>
+
+            {/* Tumble Wall Component (@reactbits.dev/docs/components/tumble-wall) */}
+            <TumbleWall items={toolkitItems} />
+
           </div>
+        </section>
 
-          {/* Tumble Wall Component (@reactbits.dev/docs/components/tumble-wall) */}
-          <TumbleWall items={toolkitItems} />
-
-        </div>
-      </section>
-
-      {/* ==============================================================
+        {/* ==============================================================
           10. OPEN SOURCE & PUBLIC WORK SECTION
           "Built in public. Tested in production." (Replaces fake testimonials)
          ============================================================== */}
-      <section className="yaros-testimonials-section" id="opensource">
-        <div className="site-container">
-          
-          <div className="yaros-projects-header" style={{ marginBottom: '48px' }}>
-            <span className="yaros-section-tag">Public Work &amp; Community</span>
-            <h2 className="yaros-projects-title">Built in public. Tested in production.</h2>
-          </div>
+        <section className="yaros-testimonials-section" id="opensource">
+          <div className="site-container">
 
-          <div className="yaros-testimonials-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-            {(publicWorkList || PUBLIC_WORK).map((item, idx) => (
-              <a 
-                key={idx} 
-                href={item.link} 
-                target="_blank" 
-                rel="noreferrer" 
-                className="testimonial-card"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer' }}
-              >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <span style={{ color: '#38BDF8', fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                      {item.platform}
-                    </span>
-                    <ExternalLink size={16} style={{ color: 'rgba(255,255,255,0.5)' }} />
+            <div className="yaros-projects-header" style={{ marginBottom: '48px' }} data-section-reveal>
+              <span className="yaros-section-tag">Public Work &amp; Community</span>
+              <h2 className="yaros-projects-title">Built in public. Tested in production.</h2>
+            </div>
+
+            <div className="yaros-testimonials-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }} data-section-reveal>
+              {(publicWorkList || PUBLIC_WORK).map((item, idx) => (
+                <a
+                  key={idx}
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="testimonial-card"
+                  style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', cursor: 'pointer' }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                      <span style={{ color: '#38BDF8', fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                        {item.platform}
+                      </span>
+                      <ExternalLink size={16} style={{ color: 'rgba(255,255,255,0.5)' }} />
+                    </div>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '12px' }}>
+                      {item.stat}
+                    </div>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', lineHeight: '1.6', margin: 0 }}>
+                      {item.desc}
+                    </p>
                   </div>
-                  <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '12px' }}>
-                    {item.stat}
+
+                  <div style={{ marginTop: '24px', fontSize: '0.85rem', color: '#10B981', fontWeight: 600 }}>
+                    Explore Repository ↗
                   </div>
-                  <p style={{ color: 'rgba(255, 255, 255, 0.72)', fontSize: '0.9rem', lineHeight: '1.6', margin: 0 }}>
-                    {item.desc}
-                  </p>
-                </div>
+                </a>
+              ))}
+            </div>
 
-                <div style={{ marginTop: '24px', fontSize: '0.85rem', color: '#10B981', fontWeight: 600 }}>
-                  Explore Repository ↗
-                </div>
-              </a>
-            ))}
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* ==============================================================
+        {/* ==============================================================
           11. CONTACT / GET IN TOUCH SECTION
           Real contact info: pranav.shree96@gmail.com, LinkedIn, GitHub
          ============================================================== */}
-      <section className="yaros-contact-section" id="contact">
-        <div className="site-container">
-          
-          <div className="yaros-contact-header">
-            <h2 className="yaros-contact-title">Let's build something intelligent.</h2>
-            <p className="yaros-contact-sub">Open to full-time, internship and remote-first ML engineering opportunities globally.</p>
-          </div>
+        <section className="yaros-contact-section" id="contact">
+          <div className="site-container">
 
-          <div className="yaros-contact-grid">
-            
-            {/* Left: Interactive Node.js Project Inquiry Form */}
-            <div className="yaros-form-card">
-              <h3 className="form-title">Send a Direct Message</h3>
-              <form onSubmit={handleFormSubmit} className="contact-form">
-                
-                <div className="form-group">
-                  <label>Role Type / Context</label>
-                  <div className="pill-selector">
-                    {['Recruiter / Founder', 'Full-Time Role', 'ML Internship', 'Project / Collab'].map((w) => (
-                      <button
-                        key={w}
-                        type="button"
-                        className={`pill-choice ${contactWho === w ? 'active' : ''}`}
-                        onClick={() => setContactWho(w)}
-                      >
-                        {w}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="yaros-contact-header" data-section-reveal>
+              <h2 className="yaros-contact-title">Let's build something intelligent.</h2>
+              <p className="yaros-contact-sub">Open to full-time, internship and remote-first ML engineering opportunities globally.</p>
+            </div>
 
-                <div className="form-group">
-                  <label>Timeline</label>
-                  <div className="pill-selector">
-                    {['Immediate', 'Within 1 Month', 'Future Pipeline'].map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        className={`pill-choice ${contactTimeline === t ? 'active' : ''}`}
-                        onClick={() => setContactTimeline(t)}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="yaros-contact-grid" data-section-reveal>
 
-                <div className="form-input-pair">
+              {/* Left: Interactive Node.js Project Inquiry Form */}
+              <div className="yaros-form-card">
+                <h3 className="form-title">Send a Direct Message</h3>
+                <form onSubmit={handleFormSubmit} className="contact-form">
+
                   <div className="form-group">
-                    <label>Your Name *</label>
-                    <input 
-                      type="text" 
-                      required 
-                      placeholder="e.g. Alex Chen"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    <label>Role Type / Context</label>
+                    <div className="pill-selector">
+                      {['Recruiter / Founder', 'Full-Time Role', 'ML Internship', 'Project / Collab'].map((w) => (
+                        <button
+                          key={w}
+                          type="button"
+                          className={`pill-choice ${contactWho === w ? 'active' : ''}`}
+                          onClick={() => setContactWho(w)}
+                        >
+                          {w}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label>Timeline</label>
+                    <div className="pill-selector">
+                      {['Immediate', 'Within 1 Month', 'Future Pipeline'].map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          className={`pill-choice ${contactTimeline === t ? 'active' : ''}`}
+                          onClick={() => setContactTimeline(t)}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="form-input-pair">
+                    <div className="form-group">
+                      <label>Your Name *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Alex Chen"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="form-input"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Your Email *</label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="alex@company.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="form-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label>Company / Organization</label>
+                    <input
+                      type="text"
+                      placeholder="AI Startup / Enterprise Team"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       className="form-input"
                     />
                   </div>
+
                   <div className="form-group">
-                    <label>Your Email *</label>
-                    <input 
-                      type="email" 
-                      required 
-                      placeholder="alex@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="form-input"
-                    />
+                    <label>Opportunity / Architecture Details *</label>
+                    <textarea
+                      rows="4"
+                      required
+                      placeholder="Describe your ML engineering team, RAG requirements, or role scope..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="form-textarea"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={formSubmitting}
+                    className="yaros-contact-btn submit-btn"
+                  >
+                    {formSubmitting ? 'Sending...' : 'Send Message ↗'}
+                  </button>
+
+                  {formStatus === 'success' && (
+                    <div className="form-alert success">
+                      <CheckCircle2 size={18} />
+                      <span>Message received! Pranav will reply directly within 24 hours.</span>
+                    </div>
+                  )}
+                </form>
+              </div>
+
+              {/* Right: Direct Connect Card */}
+              <div className="yaros-direct-talk-card">
+                <div className="talk-badge">
+                  <Calendar size={18} className="text-cyan" />
+                  <span>Direct Contact</span>
+                </div>
+                <h3 className="talk-title">Prefer to reach out directly?</h3>
+                <p className="talk-desc">
+                  Email me directly or connect via LinkedIn and GitHub for technical discussions, architecture reviews, or role alignments.
+                </p>
+
+                <div className="talk-call-box">
+                  <div className="call-avatar">
+                    <img src="/images/pranav_about.png" alt="Pranav Jadhav avatar" />
+                    <span className="online-indicator"></span>
+                  </div>
+                  <div>
+                    <div className="call-host">Pranav Jadhav</div>
+                    <div className="call-sub">Machine Learning Engineer · LLMOps</div>
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label>Company / Organization</label>
-                  <input 
-                    type="text" 
-                    placeholder="AI Startup / Enterprise Team"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="form-input"
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label>Opportunity / Architecture Details *</label>
-                  <textarea 
-                    rows="4" 
-                    required 
-                    placeholder="Describe your ML engineering team, RAG requirements, or role scope..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="form-textarea"
-                  ></textarea>
-                </div>
-
-                <button 
-                  type="submit" 
-                  disabled={formSubmitting}
-                  className="yaros-contact-btn submit-btn"
+                <a
+                  href="mailto:pranav.shree96@gmail.com"
+                  className="yaros-contact-btn talk-btn"
+                  style={{ textAlign: 'center', textDecoration: 'none' }}
                 >
-                  {formSubmitting ? 'Sending...' : 'Send Message ↗'}
-                </button>
-
-                {formStatus === 'success' && (
-                  <div className="form-alert success">
-                    <CheckCircle2 size={18} />
-                    <span>Message received! Pranav will reply directly within 24 hours.</span>
-                  </div>
-                )}
-              </form>
-            </div>
-
-            {/* Right: Direct Connect Card */}
-            <div className="yaros-direct-talk-card">
-              <div className="talk-badge">
-                <Calendar size={18} className="text-cyan" />
-                <span>Direct Contact</span>
-              </div>
-              <h3 className="talk-title">Prefer to reach out directly?</h3>
-              <p className="talk-desc">
-                Email me directly or connect via LinkedIn and GitHub for technical discussions, architecture reviews, or role alignments.
-              </p>
-
-              <div className="talk-call-box">
-                <div className="call-avatar">
-                  <img src="/images/pranav_about.png" alt="Pranav Jadhav avatar" />
-                  <span className="online-indicator"></span>
-                </div>
-                <div>
-                  <div className="call-host">Pranav Jadhav</div>
-                  <div className="call-sub">Machine Learning Engineer · LLMOps</div>
-                </div>
-              </div>
-
-              <a 
-                href="mailto:pranav.shree96@gmail.com" 
-                className="yaros-contact-btn talk-btn"
-                style={{ textAlign: 'center', textDecoration: 'none' }}
-              >
-                pranav.shree96@gmail.com <ArrowUpRight size={16} />
-              </a>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
-                <a 
-                  href="https://www.linkedin.com/in/pranav-jadhav-mlops" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  style={{ color: '#38BDF8', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <Globe size={15} /> linkedin.com/in/pranav-jadhav-mlops
+                  pranav.shree96@gmail.com <ArrowUpRight size={16} />
                 </a>
-                <a 
-                  href="https://github.com/shreecloudai" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <Code size={15} /> github.com/shreecloudai
-                </a>
-                <a 
-                  href="https://huggingface.co/shreecloud" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  style={{ color: '#F59E0B', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <Cpu size={15} /> huggingface.co/shreecloud
-                </a>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
+                  <a
+                    href="https://www.linkedin.com/in/pranav-jadhav-mlops"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#38BDF8', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    <Globe size={15} /> linkedin.com/in/pranav-jadhav-mlops
+                  </a>
+                  <a
+                    href="https://github.com/shreecloudai"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    <Code size={15} /> github.com/shreecloudai
+                  </a>
+                  <a
+                    href="https://huggingface.co/shreecloud"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#F59E0B', textDecoration: 'none', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    <Cpu size={15} /> huggingface.co/shreecloud
+                  </a>
+                </div>
+
+                <div className="talk-footer-note">
+                  ✦ Typically responds within 24 hours • Global remote availability
+                </div>
               </div>
 
-              <div className="talk-footer-note">
-                ✦ Typically responds within 24 hours • Global remote availability
-              </div>
             </div>
 
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* ==============================================================
+        {/* ==============================================================
           12. FAQ ORBIT CARD STACK SECTION (@componentry/orbit-card-stack)
          ============================================================== */}
-      <section className="yaros-faq-section" id="faq">
-        <div className="site-container">
-          
-          <div className="ocs-faq-header">
-            <span className="yaros-section-tag">Technical FAQs</span>
-            <h2 className="yaros-faq-title">Frequently Asked Questions</h2>
-            <p className="ocs-faq-subtitle">
-              Hover, tap, or use arrow keys to fan out the deck and inspect architecture decisions.
-            </p>
-          </div>
+        <section className="yaros-faq-section" id="faq">
+          <div className="site-container">
 
-          <OrbitCardStack items={faqList || FAQS} defaultActiveIndex={Math.min(4, Math.max(0, (faqList?.length || 1) - 1))} spread={88} lift={38} />
-
-        </div>
-      </section>
-
-      {/* ==============================================================
-          13. FOOTER
-         ============================================================== */}
-      <footer className="yaros-footer">
-        <div className="site-container">
-          <div className="yaros-footer-inner">
-            <div className="footer-left">
-              <a 
-                href="#home" 
-                className="footer-logo-signature"
-                onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-                aria-label="PRANAV JADHAV - Scroll to top"
-              >
-                <Signature
-                  text="PRANAV JADHAV"
-                  color="#FFFFFF"
-                  fontSize={72}
-                  duration={1.2}
-                  delay={0.15}
-                  inView={true}
-                  once={false}
-                  chromatic={true}
-                />
-              </a>
-              <p className="footer-copy">
-                Machine Learning Engineer specializing in LLMOps, MLOps, Generative AI, and low-latency production pipelines.
+            <div className="ocs-faq-header" data-section-reveal>
+              <span className="yaros-section-tag">Technical FAQs</span>
+              <h2 className="yaros-faq-title">Frequently Asked Questions</h2>
+              <p className="ocs-faq-subtitle">
+                Hover, tap, or use arrow keys to fan out the deck and inspect architecture decisions.
               </p>
             </div>
 
-            <div className="footer-right">
-              <div className="footer-links">
-                <a href="https://github.com/shreecloudai" target="_blank" rel="noreferrer">GitHub</a>
-                <a href="https://huggingface.co/shreecloud" target="_blank" rel="noreferrer">HuggingFace</a>
-                <a href="https://www.linkedin.com/in/pranav-jadhav-mlops" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="mailto:pranav.shree96@gmail.com">Email</a>
+            <OrbitCardStack items={faqList || FAQS} defaultActiveIndex={Math.min(4, Math.max(0, (faqList?.length || 1) - 1))} spread={88} lift={38} />
+
+          </div>
+        </section>
+
+        {/* ==============================================================
+          13. FOOTER
+         ============================================================== */}
+        <footer className="yaros-footer">
+          <div className="site-container">
+            <div className="yaros-footer-inner">
+              <div className="footer-left">
+                <a
+                  href="#home"
+                  className="footer-logo-signature"
+                  onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
+                  aria-label="PRANAV JADHAV - Scroll to top"
+                >
+                  <Signature
+                    text="PRANAV JADHAV"
+                    color="#FFFFFF"
+                    fontSize={72}
+                    duration={1.2}
+                    delay={0.15}
+                    inView={true}
+                    once={false}
+                    chromatic={true}
+                  />
+                </a>
+                <p className="footer-copy">
+                  Machine Learning Engineer specializing in LLMOps, MLOps, Generative AI, and low-latency production pipelines.
+                </p>
               </div>
-              <div className="footer-credits">
-                © {new Date().getFullYear()} Pranav Jadhav. Production ML &amp; LLMOps Engineering Portfolio.
+
+              <div className="footer-right">
+                <div className="footer-links">
+                  <a href="https://github.com/shreecloudai" target="_blank" rel="noreferrer">GitHub</a>
+                  <a href="https://huggingface.co/shreecloud" target="_blank" rel="noreferrer">HuggingFace</a>
+                  <a href="https://www.linkedin.com/in/pranav-jadhav-mlops" target="_blank" rel="noreferrer">LinkedIn</a>
+                  <a href="mailto:pranav.shree96@gmail.com">Email</a>
+                </div>
+                <div className="footer-credits">
+                  © {new Date().getFullYear()} Pranav Jadhav. Production ML &amp; LLMOps Engineering Portfolio.
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </footer>
+        </footer>
 
-      {/* Quick Inquiry Modal */}
-      {isModalOpen && (
-        <div className="yaros-modal-overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="yaros-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setIsModalOpen(false)}>
-              <X size={20} />
-            </button>
-            <h3 className="modal-title">Get in Touch with Pranav</h3>
-            <p className="modal-sub">Tell me a little about your ML engineering role or project timeline.</p>
-            <form onSubmit={handleFormSubmit} className="contact-form" style={{ marginTop: '20px' }}>
-              <input 
-                type="text" 
-                required 
-                placeholder="Your Name" 
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="form-input" 
-                style={{ marginBottom: '14px' }}
-              />
-              <input 
-                type="email" 
-                required 
-                placeholder="Your Email" 
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="form-input" 
-                style={{ marginBottom: '14px' }}
-              />
-              <textarea 
-                rows="3" 
-                required 
-                placeholder="Role summary or project scope..." 
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="form-textarea" 
-                style={{ marginBottom: '16px' }}
-              ></textarea>
-              <button type="submit" disabled={formSubmitting} className="yaros-contact-btn submit-btn" style={{ width: '100%' }}>
-                {formSubmitting ? 'Sending...' : 'Submit Message ↗'}
+        {/* Quick Inquiry Modal */}
+        {isModalOpen && (
+          <div className="yaros-modal-overlay" onClick={() => setIsModalOpen(false)}>
+            <div className="yaros-modal-box" onClick={(e) => e.stopPropagation()}>
+              <button className="modal-close-btn" onClick={() => setIsModalOpen(false)}>
+                <X size={20} />
               </button>
-            </form>
+              <h3 className="modal-title">Get in Touch with Pranav</h3>
+              <p className="modal-sub">Tell me a little about your ML engineering role or project timeline.</p>
+              <form onSubmit={handleFormSubmit} className="contact-form" style={{ marginTop: '20px' }}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="form-input"
+                  style={{ marginBottom: '14px' }}
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Your Email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="form-input"
+                  style={{ marginBottom: '14px' }}
+                />
+                <textarea
+                  rows="3"
+                  required
+                  placeholder="Role summary or project scope..."
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="form-textarea"
+                  style={{ marginBottom: '16px' }}
+                ></textarea>
+                <button type="submit" disabled={formSubmitting} className="yaros-contact-btn submit-btn" style={{ width: '100%' }}>
+                  {formSubmitting ? 'Sending...' : 'Submit Message ↗'}
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Global Floating Magnetic Command Dock (Fixed Bottom)
+        {/* Global Floating Magnetic Command Dock (Fixed Bottom)
           On home page: fades up on scroll, fades down when at top
           On all other pages/sections: persistent and visible */}
-      <div 
-        className={`yaros-floating-dock-wrapper ${isDockVisible ? 'dock-visible' : 'dock-hidden'}`}
-        aria-label="Portfolio Command Navigation Dock"
-      >
-        <MagneticDock
-          items={heroDockItems}
-          iconSize={46}
-          maxScale={1.42}
-          magneticDistance={135}
-          showLabels={true}
-        />
-      </div>
+        <div
+          className={`yaros-floating-dock-wrapper ${isDockVisible ? 'dock-visible' : 'dock-hidden'}`}
+          aria-label="Portfolio Command Navigation Dock"
+        >
+          <MagneticDock
+            items={heroDockItems}
+            iconSize={46}
+            maxScale={1.42}
+            magneticDistance={135}
+            showLabels={true}
+          />
+        </div>
 
       </div>
     </>

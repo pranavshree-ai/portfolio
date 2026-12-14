@@ -1,0 +1,21 @@
+.otb-band {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: clamp(200px, 30vh, 300px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 26;
+}
+
+.otb-band.otb-at-bottom {
+  top: auto;
+  bottom: 0;
+}
+
+.otb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

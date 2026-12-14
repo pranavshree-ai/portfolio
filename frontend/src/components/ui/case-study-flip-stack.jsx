@@ -67,7 +67,7 @@ const DEFAULT_ITEMS = [
   },
 ];
 
-function FlipCard({
+export function FlipCard({
   item,
   index,
   total,

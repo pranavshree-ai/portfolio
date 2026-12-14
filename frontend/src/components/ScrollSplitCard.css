@@ -7,8 +7,14 @@
 .ssc-section {
   position: relative;
   width: 100%;
-  background: transparent;
-  z-index: 20;
+  background: radial-gradient(
+    ellipse 85% 60% at 50% 35%,
+    #e5e3da 0%,
+    #dcdad0 54%,
+    #cecbc1 100%
+  );
+  padding-bottom: 0;
+  z-index: 22;
 }
 
 /* Scroll track for ScrollTrigger pinning */
@@ -34,7 +40,19 @@
   -webkit-perspective: 1200px;
   padding-bottom: 24px;
   box-sizing: border-box;
-  background: #000000;
+  background: transparent;
+}
+
+.ssc-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/noise.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.032;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Top Starting Indicator & Section Header */
@@ -60,10 +78,10 @@
   gap: 8px;
   padding: 5px 14px;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  color: #38bdf8;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(20, 20, 22, 0.06);
+  border: 1px solid rgba(20, 20, 22, 0.16);
+  color: #141416;
+  font-family: var(--font-sans);
   font-size: clamp(10.5px, 1.05vw, 12.5px);
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -76,40 +94,40 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+  background: #141416;
 }
 
 .ssc-header-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(26px, 3.3vw, 44px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
-  text-shadow: 0 0 35px rgba(255, 255, 255, 0.35);
-  margin: 0 0 clamp(16px, 1.8vh, 22px) 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.016em;
+  text-transform: uppercase;
+  color: #141416;
+  text-shadow: none;
+  margin: 0 0 clamp(12px, 1.4vh, 18px) 0;
   max-width: 880px;
 }
 
 .ssc-header-subtitle {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(16px, 1.6vw, 21px);
   font-weight: 500;
   line-height: 1.45;
-  color: #38bdf8;
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  color: #3f3f46;
+  text-shadow: none;
   letter-spacing: -0.01em;
-  margin: 0 0 clamp(18px, 2.2vh, 26px) 0;
+  margin: 0 0 clamp(14px, 1.8vh, 20px) 0;
   max-width: 720px;
 }
 
 .ssc-indicator-text {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.45);
+  color: #52525b;
   text-transform: uppercase;
   margin: 0;
   display: inline-flex;
@@ -120,7 +138,7 @@
 .ssc-arrow {
   display: inline-block;
   animation: sscBounce 1.8s ease-in-out infinite;
-  color: #38bdf8;
+  color: #141416;
 }
 
 @keyframes sscBounce {
@@ -164,10 +182,10 @@
   -webkit-backface-visibility: hidden;
   will-change: transform, border-radius;
   z-index: 2;
-  box-shadow: 
+  box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    inset 0 -24px 48px rgba(0, 0, 0, 0.4),
-    0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    inset 0 -20px 40px rgba(0, 0, 0, 0.28),
+    0 24px 48px -12px rgba(24, 20, 14, 0.34);
 }
 
 .ssc-front-slice {

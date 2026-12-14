@@ -1,0 +1,579 @@
+/* ==========================================================================
+   SECOND SLIDE: INTERACTIVE LANYARD ID CARD SECTION
+   Replicates the split hero/intro layout + physics-driven hanging ID pass
+   from the reference recording, styled in Pranav's dark & cyan portfolio theme.
+   ========================================================================== */
+
+.idpass-section {
+  position: relative;
+  width: 100%;
+  min-height: 86vh;
+  background: transparent;
+  border-top: none;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px 0 40px;
+  z-index: 18;
+}
+
+/* Grain is owned continuously by .stone-ivory-flow-band */
+.idpass-grain {
+  display: none;
+}
+
+.idpass-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 36px;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: STATEMENT, TYPEWRITER WORD, SUBTITLE & ACTION PILLS
+   ========================================================================== */
+.idpass-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 620px;
+}
+
+.idpass-heading {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #141416;
+  margin: 0 0 26px 0;
+}
+
+.idpass-accent-word-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  color: #0284c7;
+  text-shadow: none;
+}
+
+.idpass-typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.88em;
+  margin-left: 3px;
+  background-color: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.35);
+  vertical-align: -0.08em;
+  animation: idpassCursorBlink 0.72s infinite alternate;
+}
+
+@keyframes idpassCursorBlink {
+  0%, 40% { opacity: 1; }
+  60%, 100% { opacity: 0.15; }
+}
+
+.idpass-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(20, 20, 22, 0.72);
+  max-width: 470px;
+  margin: 0 0 32px 0;
+}
+
+.idpass-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.idpass-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: #141416;
+  border: 1px solid #141416;
+  color: #f4f3ee;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(20, 18, 14, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.idpass-btn-primary:hover {
+  background: #27272a;
+  border-color: #27272a;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(20, 18, 14, 0.3);
+}
+
+.idpass-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: rgba(20, 20, 22, 0.05);
+  border: 1px solid rgba(20, 20, 22, 0.24);
+  color: #141416;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease;
+}
+
+.idpass-btn-secondary:hover {
+  background: rgba(20, 20, 22, 0.10);
+  border-color: rgba(20, 20, 22, 0.45);
+  transform: translateY(-2px);
+}
+
+.idpass-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 22, 0.56);
+}
+
+.idpass-hint-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: LANYARD STAGE & FLIPPING 3D ID CARD
+   ========================================================================== */
+.idpass-stage {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Woven Branded Lanyard Strap */
+.idpass-strap-assembly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  margin-left: -22px;
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 8;
+  will-change: transform, height;
+}
+
+.idpass-strap-ribbon {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 14px);
+  border-radius: 3px;
+  /* Pendulum warm stone-ivory (#dcdad0) ceramic weave with charcoal geometric motif */
+  background-color: #d2cfc5;
+  background-image:
+    radial-gradient(circle at 22px 26px, rgba(20, 20, 22, 0.30) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 13px 17px, rgba(20, 20, 22, 0.20) 3.4px, transparent 3.8px),
+    radial-gradient(circle at 31px 17px, rgba(20, 20, 22, 0.20) 3.4px, transparent 3.8px),
+    radial-gradient(circle at 13px 35px, rgba(20, 20, 22, 0.20) 3.4px, transparent 3.8px),
+    radial-gradient(circle at 31px 35px, rgba(20, 20, 22, 0.20) 3.4px, transparent 3.8px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, transparent 18%, transparent 82%, rgba(20, 18, 14, 0.16) 100%);
+  background-size: 44px 56px, 44px 56px, 44px 56px, 44px 56px, 44px 56px, 100% 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.65);
+  border-right: 1px solid rgba(20, 20, 22, 0.22);
+  box-shadow: 10px 14px 28px rgba(20, 18, 14, 0.24);
+}
+
+/* Brushed Metal Crimped Clasp + Alligator Clip at end of strap */
+.idpass-clasp {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 12;
+}
+
+.idpass-clasp-collar {
+  width: 48px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4b5563 0%, #1f2937 55%, #111827 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.idpass-clasp-ring {
+  width: 14px;
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 50%;
+  border: 2.5px solid #9ca3af;
+  background: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.idpass-clasp-jaw {
+  width: 24px;
+  height: 22px;
+  margin-top: -3px;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(180deg, #6b7280 0%, #27272a 60%, #18181b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idpass-clasp-rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4d4d8;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Interactive Card Carrier (Positioned at clip coordinates, 3D Flip Perspective) */
+.idpass-card-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 416px;
+  margin-left: -150px;
+  margin-top: -18px; /* aligns die-cut slot directly under the metal jaw clip */
+  transform-origin: 150px 18px;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+  z-index: 10;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.idpass-card-anchor.is-dragging {
+  cursor: grabbing;
+}
+
+.idpass-card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.idpass-card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Shared ID Card Face Styles */
+.idpass-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(160deg, #161923 0%, #0e1118 55%, #090b10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6),
+    18px 26px 46px rgba(20, 18, 14, 0.34);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 22px;
+  overflow: hidden;
+}
+
+/* Die-cut horizontal lanyard slot revealing warm stone background behind pass */
+.idpass-slot-punch {
+  width: 48px;
+  height: 10px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: #dcdad0;
+  border: 1px solid rgba(20, 20, 22, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+/* ---------------- FRONT FACE ---------------- */
+.idpass-card-front {
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+}
+
+.idpass-front-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 4px 0 6px;
+}
+
+.idpass-front-photo-frame {
+  position: relative;
+  width: 256px;
+  height: 232px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.idpass-front-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.06) brightness(1.04) saturate(1.02);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+}
+
+.idpass-front-role-wrap {
+  margin-top: 8px;
+}
+
+.idpass-front-role {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f4f3ee;
+}
+
+.idpass-front-loc {
+  margin-top: 5px;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+/* ---------------- BACK FACE ---------------- */
+.idpass-card-back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  text-align: left;
+  background: linear-gradient(160deg, #131620 0%, #0b0d14 60%, #07080c 100%);
+}
+
+.idpass-back-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12px;
+}
+
+/* Radial Halftone Dot-Matrix Artwork matching the back face in recording */
+.idpass-back-halftone {
+  width: 100%;
+  flex: 1;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.38) 1.45px, transparent 1.45px);
+  background-size: 11px 11px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 42%, black 20%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 42%, black 20%, transparent 92%);
+  border: 1px solid rgba(56, 189, 248, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idpass-back-badge-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 10, 18, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.idpass-back-statement {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.idpass-back-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Light Theme Compatibility */
+[data-theme="light"] .idpass-section,
+body.theme-light .idpass-section {
+  background: radial-gradient(
+    ellipse 68% 60% at 72% 48%,
+    rgba(2, 132, 199, 0.06) 0%,
+    #f8fafc 60%,
+    #f1f5f9 100%
+  ) !important;
+  border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .idpass-heading,
+body.theme-light .idpass-heading {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .idpass-accent-word-wrap,
+body.theme-light .idpass-accent-word-wrap {
+  color: #0284c7 !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"] .idpass-subtitle,
+body.theme-light .idpass-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .idpass-btn-secondary,
+body.theme-light .idpass-btn-secondary {
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+  background: #ffffff !important;
+}
+
+[data-theme="light"] .idpass-hint-row,
+body.theme-light .idpass-hint-row {
+  color: rgba(15, 23, 42, 0.5) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET & PHONE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .idpass-container {
+    padding: 0 28px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .idpass-left {
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .idpass-actions,
+  .idpass-hint-row {
+    justify-content: center;
+  }
+
+  .idpass-stage {
+    height: 540px;
+  }
+}
+
+@media (max-width: 640px) {
+  .idpass-section {
+    min-height: auto;
+    padding: 52px 0 44px;
+  }
+
+  .idpass-container {
+    padding: 0 20px;
+    gap: 20px;
+  }
+
+  .idpass-heading {
+    font-size: clamp(30px, 8.6vw, 44px);
+    margin-bottom: 16px;
+  }
+
+  .idpass-subtitle {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .idpass-stage {
+    height: 460px;
+  }
+
+  .idpass-card-anchor {
+    width: 248px;
+    height: 350px;
+    margin-left: -124px;
+  }
+
+  .idpass-front-name {
+    font-size: 17px;
+  }
+
+  .idpass-front-photo-frame {
+    width: 204px;
+    height: 186px;
+  }
+
+  .idpass-front-role {
+    font-size: 18px;
+  }
+
+  .idpass-back-statement {
+    font-size: 21px;
+  }
+}

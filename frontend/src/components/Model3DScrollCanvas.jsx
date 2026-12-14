@@ -71,11 +71,13 @@ export default function Model3DScrollCanvas() {
     const imgRatio = img.naturalWidth / img.naturalHeight; // 1.0
     const canvasRatio = w / h;
     const isPhone = w <= 640;
+    const yOffsetPercent = isPhone ? 0.075 : 0.055;
     let drawW, drawH;
 
     if (canvasRatio > imgRatio) {
-      // Widescreen desktop: scale lotus widely (up to 88% of screen width, or 1.35x height)
-      drawW = Math.max(w * 0.88, h * 1.35);
+      // Widescreen desktop: ensure flower image reaches cleanly past bottom edge (zero black strip)
+      const minFillH = h * (1 + yOffsetPercent * 2 + 0.04);
+      drawW = Math.max(w * 0.96, minFillH * imgRatio);
       drawH = drawW / imgRatio;
     } else if (isPhone) {
       // Phone view (<= 640px): enlarge lotus so petals bloom prominently across mobile screens
@@ -91,9 +93,10 @@ export default function Model3DScrollCanvas() {
     const scaledW = drawW * scale;
     const scaledH = drawH * scale;
     const drawX = (w - scaledW) / 2;
-    // Position vertically: on phone, slight lift ensures flower sits in upper half while text is below
-    const yOffsetPercent = isPhone ? 0.075 : 0.055;
-    const drawY = (h - scaledH) / 2 - (h * yOffsetPercent);
+    let drawY = (h - scaledH) / 2 - (h * yOffsetPercent);
+    if (canvasRatio > imgRatio && drawY + scaledH < h) {
+      drawY = h - scaledH;
+    }
 
     ctx.drawImage(img, drawX, drawY, scaledW, scaledH);
   }, [totalFrames]);

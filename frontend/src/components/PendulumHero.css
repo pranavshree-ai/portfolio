@@ -1,0 +1,389 @@
+/* ==========================================================================
+   PENDULUM HERO SECTION
+   Faithful reproduction of the SmartDuke Pendulum hero aesthetic:
+   - Matte dark studio vignette with subtle grain
+   - Giant ultra-condensed stacked typography with real-time cord clip-path wipe
+   - Three.js glossy beveled 3D tile on taut cord with grab & throw physics
+   ========================================================================== */
+
+.pendulum-hero-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  max-height: 1080px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(
+    ellipse 72% 62% at 50% 44%,
+    #1c1c20 0%,
+    #111114 48%,
+    #070709 100%
+  );
+  color: #f4f3ee;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle matte film grain texture overlay matching studio finish */
+.pendulum-grain-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/noise.png');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: overlay;
+}
+
+/* Top Navigation Bar inside Pendulum Hero */
+.pendulum-header {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 44px;
+}
+
+.pendulum-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #f4f3ee;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pendulum-brand-link:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.pendulum-brand-tile {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #f3f2ed 0%, #c8c5bd 100%);
+  color: #09090b;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+
+.pendulum-brand-name {
+  font-family: var(--font-signature);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+.pendulum-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pendulum-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f3ee;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pendulum-pill-cta:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Full-Viewport Clip-Path Typography Stage */
+.pendulum-text-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pendulum-text-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 15vh;
+  will-change: clip-path;
+}
+
+.pendulum-headline-stack {
+  width: fit-content;
+  max-width: 82vw;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.pendulum-headline-line {
+  display: block;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-size: clamp(38px, 6.2vw, 92px);
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Muted layer on right side of the cord */
+.pendulum-text-layer.layer-right .pendulum-headline-line {
+  color: rgba(255, 255, 255, 0.23);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Bright off-white revealed layer on left side of the cord */
+.pendulum-text-layer.layer-left .pendulum-headline-line {
+  color: #f4f3ee;
+  text-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(255, 255, 255, 0.10);
+}
+
+/* SVG Taut Cord Overlay */
+.pendulum-cord-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Three.js Glossy 3D Tile Canvas */
+.pendulum-three-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.pendulum-three-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Invisible Interactive Hit Target tracking the 3D tile for Grab & Throw
+   Only covers the tile area so vertical page scrolling works smoothly everywhere else */
+.pendulum-tile-hitbox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170px;
+  height: 170px;
+  margin-left: -85px;
+  margin-top: -85px;
+  border-radius: 36px;
+  z-index: 30;
+  cursor: grab;
+  touch-action: none;
+  background: transparent;
+}
+
+.pendulum-tile-hitbox.is-dragging {
+  cursor: grabbing;
+}
+
+/* Bottom Footer Metadata Stack (matching reference layout) */
+.pendulum-bottom-meta {
+  position: relative;
+  z-index: 32;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px 32px;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.pendulum-bottom-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4f3ee;
+}
+
+.pendulum-bottom-role-bolt {
+  color: #38bdf8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
+}
+
+.pendulum-bottom-sub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* Light Theme Compatibility */
+[data-theme="light"] .pendulum-hero-section,
+body.theme-light .pendulum-hero-section {
+  background: radial-gradient(
+    ellipse 72% 62% at 50% 44%,
+    #ffffff 0%,
+    #f1f5f9 55%,
+    #e2e8f0 100%
+  ) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .pendulum-brand-name,
+body.theme-light .pendulum-brand-name {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"] .pendulum-pill-cta,
+body.theme-light .pendulum-pill-cta {
+  background: rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .pendulum-text-layer.layer-right .pendulum-headline-line,
+body.theme-light .pendulum-text-layer.layer-right .pendulum-headline-line {
+  color: rgba(15, 23, 42, 0.18) !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"] .pendulum-text-layer.layer-left .pendulum-headline-line,
+body.theme-light .pendulum-text-layer.layer-left .pendulum-headline-line {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"] .pendulum-bottom-role,
+body.theme-light .pendulum-bottom-role {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .pendulum-bottom-sub,
+body.theme-light .pendulum-bottom-sub {
+  color: rgba(15, 23, 42, 0.55) !important;
+}
+
+/* Tablet & Mobile Responsive Tuning */
+@media (max-width: 1024px) {
+  .pendulum-header {
+    padding: 24px 28px;
+  }
+
+  .pendulum-headline-line {
+    font-size: clamp(34px, 7.2vw, 72px);
+  }
+}
+
+@media (max-width: 640px) {
+  .pendulum-hero-section {
+    min-height: 640px;
+  }
+
+  .pendulum-header {
+    padding: 18px 18px;
+  }
+
+  .pendulum-brand-tile {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+    border-radius: 6px;
+  }
+
+  .pendulum-brand-name {
+    font-size: clamp(22px, 5.5vw, 28px) !important;
+  }
+
+  .pendulum-pill-cta {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .pendulum-text-layer {
+    padding-bottom: 18vh;
+  }
+
+  .pendulum-headline-stack {
+    max-width: 84vw;
+    padding: 0 12px;
+  }
+
+  .pendulum-headline-line {
+    font-size: clamp(26px, 8.8vw, 46px);
+    line-height: 0.92;
+  }
+
+  .pendulum-tile-hitbox {
+    width: 136px;
+    height: 136px;
+    margin-left: -68px;
+    margin-top: -68px;
+  }
+
+  .pendulum-bottom-meta {
+    padding: 0 16px 22px;
+    gap: 4px;
+  }
+
+  .pendulum-bottom-role {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .pendulum-bottom-sub {
+    font-size: 11px;
+  }
+}
